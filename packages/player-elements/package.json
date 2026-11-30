@@ -42,7 +42,7 @@
     "@pie-qti/section-player": "workspace:*"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.8",
+    "@biomejs/biome": "^2.6.9",
     "@sveltejs/vite-plugin-svelte": "^7.3.1",
     "esbuild": "^0.28.2",
     "linkedom": "^0.18.15",
