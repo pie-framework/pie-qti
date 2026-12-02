@@ -3,12 +3,8 @@ export declare const QTI_ASSESSMENT_PLAYER_TAG: 'pie-qti-assessment-player';
 export declare const QTI_SECTION_PLAYER_SPLITPANE_TAG: 'pie-qti-section-player-splitpane';
 export declare const QTI_SECTION_PLAYER_VERTICAL_TAG: 'pie-qti-section-player-vertical';
 
-export {
-	QtiItemPlayerElement,
-	defineQtiItemPlayerElement,
-} from './elements.js';
-
 export type {
+	QtiItemPlayerElement,
 	QtiAssessmentPlayerElement,
 	QtiSectionPlayerSplitPaneElement,
 	QtiSectionPlayerVerticalElement,

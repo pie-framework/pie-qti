@@ -20,7 +20,7 @@ Runs on every push to `master` and `develop`, and on pull requests targeting tho
 
 1. **Lint & Typecheck** - Runs Biome linting, Svelte checks, and TypeScript type checking
 2. **Translation Coverage** - Verifies locale coverage and fails on hard-coded learner-visible strings (`bun run check:i18n`)
-3. **Doc Links** - Verifies every relative link and heading anchor across all markdown resolves (`bun run check:doc-links`)
+3. **Doc Links** - Verifies every relative link, heading anchor, and repo path named in inline code across all markdown resolves (`bun run check:doc-links`), and that the `.claude/skills` copy matches `.agents/skills` (`bun run check:skills-sync`)
 4. **Unit Tests** - Runs package test suites through `bun run test`, plus the repository script
    guards in `scripts/*.test.mjs` (release-workflow and certification-runner invariants) via
    `bun run test:scripts`
@@ -40,7 +40,8 @@ Runs on every push to `master` and `develop`, and on pull requests targeting tho
 
 ### Release (`release.yml`)
 
-Automatically creates release PRs and publishes packages to NPM using Changesets.
+Publishes the version commit a promotion from `develop` carries, using Changesets. The release
+steps are in [BRANCHING_STRATEGY.md](../BRANCHING_STRATEGY.md#5-releasing-to-production).
 
 **Triggers:**
 - Push to `master` branch with changes in `.changeset/`, `packages/`, `tools/`, `package.json`,
@@ -48,11 +49,15 @@ Automatically creates release PRs and publishes packages to NPM using Changesets
 - Manual dispatch with an explicit release intent
 
 **Features:**
-- Creates version bump PRs when changesets are detected
-- Publishes to NPM when version bump PR is merged
-- Opens a `master` -> `develop` back-merge PR after every publish, so `develop` picks up the bumped
-  versions and drops the changesets the release consumed. `GITHUB_TOKEN` opens it, so a maintainer
-  approves its workflow runs; merge it with a merge commit before the next promotion to `master`
+- Publishes when the push carries a version bump not yet on npm, after `verify:publish`, the tests
+  and `check:fixed-versioning:full`
+- Opens a version PR instead when the push carries pending changesets (the hotfix path); merging
+  that PR publishes
+- Does nothing for a push with neither
+- Opens a `master` -> `develop` back-merge PR after every publish: it carries the squashed
+  promotion back into `develop`'s history, and after a hotfix release also the version bump and the
+  changesets it consumed. `GITHUB_TOKEN` opens it, so a maintainer approves its workflow runs; merge
+  it with a merge commit before the next promotion to `master`
 - Marks the GitHub release as a prerelease when the published version is a prerelease
   (e.g. `1.0.0-beta.N`)
 - Sends Slack notifications on publish success/failure (when the Slack secrets are configured)
@@ -91,35 +96,24 @@ subpath deployment) is **not set by any workflow**. CI always deploys the custom
 
 ### 1. NPM Publishing
 
-Publishing uses npm OIDC trusted publishing — no `NPM_TOKEN` secret is needed. New packages must
-have a trusted-publisher record claimed on npmjs.com before their first release; see
-[docs/development/trusted-publishing.md](../../docs/development/trusted-publishing.md) and the
-`bun run trusted-publishers` helper.
+Publishing uses npm OIDC trusted publishing — no `NPM_TOKEN` secret is needed. A new package's
+first publish is a manual, credentialed one, after which its trusted-publisher record can be
+claimed; see [docs/development/trusted-publishing.md](../../docs/development/trusted-publishing.md#adding-a-publishable-package).
 
 ### 2. Changesets Workflow
 
-To create a new release:
+All publishable packages release together on one version line, one patch per release. A changeset
+records what changed for the changelog; its semver type describes the change and does not choose
+the published bump. Add it on the branch that carries the change:
 
 ```bash
-# 1. Make your changes and commit them
-git add .
-git commit -m "feat: add new feature"
-
-# 2. Create a changeset describing the change
-bun run changeset
-
-# 3. Select which packages to bump and change type (patch/minor/major)
-# 4. Write a summary of the changes
-# 5. Commit the changeset
+bun run changeset   # select the changed packages, record the type, describe the change
 git add .changeset
 git commit -m "chore: add changeset"
-
-# 6. Push to master
-git push origin master
-
-# 7. The Release workflow will create a PR with version bumps
-# 8. Review and merge the PR to publish to NPM
 ```
+
+The branch model and the release steps are documented in
+[BRANCHING_STRATEGY.md](../BRANCHING_STRATEGY.md).
 
 ## Testing Workflows Locally
 
@@ -201,12 +195,3 @@ When updating workflows:
 2. Create a PR to test workflows in isolation
 3. Check all jobs complete successfully
 4. Update this README if workflow behavior changes
-
-### Known version drift (parked)
-
-`slackapi/slack-github-action` is pinned at two different majors: `@v1.27.0` in `deploy-pages.yml`
-and `pr-notifications.yml` (env-var style: `SLACK_WEBHOOK_URL` / `SLACK_WEBHOOK_TYPE`) versus
-`@v3.0.1` in `release.yml` (`webhook:` / `webhook-type:` input style). Both invocation styles are
-incompatible between majors — v1 renames v3's inputs — so aligning them is a deliberate follow-up
-(parked in the 2026-11 round-3 review), not an accident to fix in passing. Do not bump one without
-the other.

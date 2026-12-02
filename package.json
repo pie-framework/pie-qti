@@ -40,7 +40,7 @@
     "lint": "bun run lint:biome && bun run lint:svelte",
     "lint:biome": "biome check .",
     "lint:svelte": "turbo check",
-    "lint:all": "bun run lint && bun run check && bun run typecheck && bun run check:package-metadata && bun run check:publish-side-effects && bun run check:custom-elements && bun run check:deps && bun run check:dist-dependencies && bun run check:demo-player-contract && bun run check:publish-surface && bun run check:sourcemaps && bun run check:doc-links",
+    "lint:all": "bun run lint && bun run check && bun run typecheck && bun run check:package-metadata && bun run check:publish-side-effects && bun run check:custom-elements && bun run check:deps && bun run check:dist-dependencies && bun run check:demo-player-contract && bun run check:publish-surface && bun run check:sourcemaps && bun run check:doc-links && bun run check:skills-sync",
     "lint:fix": "biome check --write .",
     "format": "biome format --write .",
     "clean:outputs": "rm -rf packages/*/dist tools/*/dist packages/*/tsconfig.tsbuildinfo tools/*/tsconfig.tsbuildinfo",
@@ -77,17 +77,18 @@
     "check:custom-elements": "bun ./scripts/check-custom-elements.mjs",
     "check:publish-side-effects": "bun ./scripts/check-publish-side-effects.mjs",
     "check:doc-links": "bun ./scripts/check-doc-links.mjs",
+    "check:skills-sync": "diff -r .agents/skills .claude/skills || (echo 'check-skills-sync: .claude/skills must match .agents/skills; copy the changed skill files over' && false)",
     "check:i18n": "bun run --cwd packages/i18n check:i18n"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.2",
-    "@biomejs/biome": "^2.6.8",
+    "@biomejs/biome": "^2.6.9",
     "@changesets/cli": "^3.0.3",
     "@dotenvx/dotenvx": "^2.38.2",
-    "@types/bun": "^1.4.4",
+    "@types/bun": "^1.4.5",
     "lefthook": "^2.1.16",
     "publint": "^0.3.25",
-    "turbo": "^2.11.11",
+    "turbo": "^2.11.13",
     "typescript": "^6.0.3"
   },
   "overrides": {

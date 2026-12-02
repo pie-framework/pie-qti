@@ -230,7 +230,7 @@
 	 *
 	 * Its ItemToolBar appends FontAwesome Free from jsDelivr plus host-relative
 	 * /_fa-pro/*.min.css links at import time, expecting the embedding app to serve
-	 * FontAwesome Pro — Quiz Engine does; this repo does not, so those requests 404.
+	 * FontAwesome Pro. This repo does not serve it, so those requests 404.
 	 * The injection is skipped when a stylesheet whose href matches
 	 * /font.?awesome|fa-?pro/i is already present anywhere in the document, so a
 	 * dummy `data:` stylesheet suppresses it.

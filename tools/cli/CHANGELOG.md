@@ -1,5 +1,17 @@
 # @pie-qti/transform-cli
 
+## 1.0.0-beta.7
+
+### Patch Changes
+
+- Updated dependencies [284971e]
+- Updated dependencies
+  - @pie-qti/to-pie@1.0.0-beta.7
+  - @pie-qti/ims-cp-node@1.0.0-beta.7
+  - @pie-qti/logger@1.0.0-beta.7
+  - @pie-qti/transform-core@1.0.0-beta.7
+  - @pie-qti/transform-types@1.0.0-beta.7
+
 ## 1.0.0-beta.6
 
 ### Patch Changes

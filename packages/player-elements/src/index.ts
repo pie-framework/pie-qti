@@ -1,9 +1,10 @@
 /**
- * Registration-free, SSR-safe public entry.
+ * Registration-free, SSR-safe public entry: constants, parser helpers and types.
  *
- * The registration-free item constructor remains available here. The complete
- * browser constructor set lives at `@pie-qti/player-elements/elements`; the
- * side-effectful default runtime lives at `@pie-qti/player-elements/register`.
+ * Nothing here may import compiled Svelte, even transitively: Svelte components
+ * set up the DOM when their module loads. Constructors live at
+ * `@pie-qti/player-elements/elements`; the side-effectful default runtime lives
+ * at `@pie-qti/player-elements/register`.
  */
 
 export {
@@ -12,17 +13,16 @@ export {
 	QTI_SECTION_PLAYER_SPLITPANE_TAG,
 	QTI_SECTION_PLAYER_VERTICAL_TAG,
 } from './constants.js';
-export {
-	defineQtiItemPlayerElement,
+export type {
+	QtiItemPlayerCompleteDetail,
 	QtiItemPlayerElement,
-	type QtiItemPlayerCompleteDetail,
-	type QtiItemPlayerErrorCode,
-	type QtiItemPlayerErrorDetail,
-	type QtiItemPlayerEventMap,
-	type QtiItemPlayerResponseChangeDetail,
-	type QtiItemPlayerResponseMap,
-	type QtiItemPlayerSubmissionResult,
-	type QtiItemPlayerSubmitDetail,
+	QtiItemPlayerErrorCode,
+	QtiItemPlayerErrorDetail,
+	QtiItemPlayerEventMap,
+	QtiItemPlayerResponseChangeDetail,
+	QtiItemPlayerResponseMap,
+	QtiItemPlayerSubmissionResult,
+	QtiItemPlayerSubmitDetail,
 } from './elements/QtiItemPlayerElement.js';
 export type { QtiItemMap } from './qti/resolveItems.js';
 export { parseAssessmentTestXml } from './qti/parseAssessmentTest.js';

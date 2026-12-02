@@ -1,9 +1,34 @@
 import { describe, expect, test } from 'bun:test';
-import { readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 const workflowSource = readFileSync(new URL('../.github/workflows/release.yml', import.meta.url), 'utf8');
 
+/** Runs the detect step's pending-changeset condition in a scratch repo holding `files`. */
+function detectsPendingChangesets(files) {
+	const condition = workflowSource.match(/^\s*if (find \.changeset .+); then$/m)?.[1];
+	expect(condition).toBeDefined();
+	const root = mkdtempSync(join(tmpdir(), 'release-detect-'));
+	try {
+		for (const file of files) {
+			mkdirSync(join(root, file, '..'), { recursive: true });
+			writeFileSync(join(root, file), '---\n---\n');
+		}
+		return spawnSync('bash', ['-c', condition], { cwd: root }).status === 0;
+	} finally {
+		rmSync(root, { recursive: true, force: true });
+	}
+}
+
 describe('release workflow', () => {
+	// The glob it replaced matched README.md, so every push ran the publish script unchecked.
+	test('counts only pending changesets, not the README or consumed prerelease changesets', () => {
+		expect(detectsPendingChangesets(['.changeset/README.md', '.changeset/pre/consumed.md'])).toBe(false);
+		expect(detectsPendingChangesets(['.changeset/README.md', '.changeset/pending.md'])).toBe(true);
+	});
+
 	test('uses publish necessity instead of version diff alone for automatic publish runs', () => {
 		expect(workflowSource).toContain('should_publish');
 		expect(workflowSource).toContain("steps.detect.outputs.should_publish == 'true'");

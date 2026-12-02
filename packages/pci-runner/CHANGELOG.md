@@ -1,5 +1,15 @@
 # @pie-qti/pci-runner
 
+## 1.0.0-beta.7
+
+### Patch Changes
+
+- 284971e: Build the runner bundle as a classic IIFE script instead of an ES module. Module scripts always fetch with CORS from the sandboxed frame's opaque origin (`null`), so the module bundle failed to load on any static host that sends no CORS headers; the IIFE needs none, keeping the page deployable anywhere with no server configuration.
+- Temporary release changeset: patch all publishable packages to keep lockstep versions.
+- Updated dependencies [040203c]
+- Updated dependencies
+  - @pie-qti/item-player@1.0.0-beta.7
+
 ## 1.0.0-beta.6
 
 ### Patch Changes

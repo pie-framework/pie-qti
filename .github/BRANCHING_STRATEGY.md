@@ -20,8 +20,9 @@ master (production)
 - **`master`** - Production branch
   - Always stable and deployable
   - Protected branch (requires PR approval)
-  - Merges to master trigger automatic releases to NPM
-  - Tagged with semantic versions (v1.0.0, v1.1.0, etc.)
+  - Merges to master trigger the Release workflow, which publishes the version commit a
+    promotion carries (see [Releasing to Production](#5-releasing-to-production))
+  - Tagged per release (`v<version>`, for example `v1.0.0-beta.6`)
 
 - **`develop`** - Integration branch
   - Active development happens here
@@ -87,12 +88,13 @@ git push origin feature/my-new-feature
 
 - PR must have at least one approval
 - All CI checks must pass (lint, tests, build)
-- Squash and merge is preferred for feature branches
+- Merge with a merge commit (matches develop's history; this is also how local doc/fix branches land)
 - Delete branch after merge
 
 ### 4. Preparing a Release
 
-When develop is ready for release:
+Changesets are normally added on the branch that carries the change. If a change shipped without
+one, add it before promoting `develop`:
 
 ```bash
 # Switch to develop
@@ -103,39 +105,58 @@ git pull origin develop
 bun run changeset
 
 # Follow prompts:
-# 1. Select packages to version
-# 2. Choose bump type (major/minor/patch)
-# 3. Write summary of changes
+# 1. Select the packages that changed
+# 2. Record the semver type that describes your change (major/minor/patch)
+# 3. Write a summary of the changes
 
 # Commit changeset
 git add .changeset
-git commit -m "chore: add changeset for v1.2.0"
+git commit -m "chore: add changeset"
 git push origin develop
 ```
 
+The type you record describes the change for the changelog; it does not choose the published
+version. See [How the published version is chosen](#how-the-published-version-is-chosen).
+
 ### 5. Releasing to Production
 
-```bash
-# Create PR from develop to master
-# Title: "Release v1.2.0" or "chore: prepare release v1.2.0"
-# Body: List of changes included in this release
+A release is a version commit on `develop`, promoted to `master`. Merging the promotion runs the
+Release workflow, which publishes every publishable package through npm trusted publishing (OIDC,
+with provenance; see [docs/development/trusted-publishing.md](../docs/development/trusted-publishing.md)).
+While `.changeset/pre.json` is active the packages publish as `1.0.0-beta.N` under the `beta`
+dist-tag.
 
-# After PR approval and merge to master:
-# 1. Release workflow automatically runs
-# 2. Versions are bumped based on changesets
-# 3. CHANGELOG.md files are updated
-# 4. Git tags are created
-# 5. Packages are published to NPM
-# 6. GitHub release is created
-# 7. A master -> develop back-merge PR opens; merge it before the next promotion
-```
+1. Cut the version commit on an up-to-date `develop`. The temporary changeset gives every
+   publishable package a patch, so the whole fixed group moves together; `bun run version` consumes
+   it with the pending changesets, bumps the manifests and assembles the `CHANGELOG.md` files.
+   `verify:publish` rebuilds `tools/cli/oclif.manifest.json` with the new version, so it runs
+   before the commit.
 
-**Lockstep versioning:** all publishable `packages/*` release together in lockstep and the
-automation is patch-only — the release flow auto-generates a temporary patch changeset when
-merges to `master` have none, and `check:fixed-versioning` enforces that the shared version line
-only moves through deliberate version-line preparations (such as the 1.0.0-beta prep). Write
-changesets with the semver type that describes your change; the release machinery normalizes the
-published bump. See [docs/development/publish-verification.md](../docs/development/publish-verification.md).
+   ```bash
+   git checkout develop
+   git pull origin develop
+   bun ./scripts/create-temporary-release-changeset.mjs
+   bun run version
+   bun run restore:workspace-ranges
+   bun run verify:publish
+   git add -A
+   git commit -m "chore(release): version packages (beta)"
+   git push origin develop
+   ```
+
+2. Once CI is green on that commit, open a PR from `develop` to `master` titled
+   `chore(release): promote <version> to master` and squash-merge it. Promote straight after the
+   version commit: a changeset merged to `develop` in between makes the Release workflow open a
+   version PR instead of publishing.
+3. The Release workflow runs `verify:publish`, the tests and `check:fixed-versioning:full`, then
+   publishes, tags `v<version>` and creates the GitHub release. It then opens a `master` ->
+   `develop` back-merge PR; merge it with a merge commit before the next promotion.
+4. In pre mode `latest` stays where it was. Moving it is a local step; see the
+   [releases-and-changesets skill](../.agents/skills/releases-and-changesets/SKILL.md).
+
+`bun run release:with-version` versions and publishes from a local machine with `npm login` or a
+token, without provenance. It is the fallback for when the Release workflow cannot publish, run
+only at the maintainer's request.
 
 ## Semantic Versioning
 
@@ -156,11 +177,11 @@ We use [Semantic Versioning 2.0.0](https://semver.org/) vocabulary to describe t
   - Performance improvements
   - Documentation updates
 
-### Choosing Version Bump
+### How the published version is chosen
 
 The changeset type does **not** control the published version bump. All publishable `packages/*`
-release together in lockstep and the release flow is **patch-only**: when merges to `master` have
-no changeset, a temporary patch changeset is auto-generated, and `check:fixed-versioning` enforces
+release together in lockstep and the release flow is **patch-only**: the version commit adds a
+temporary patch changeset for every publishable package, and `check:fixed-versioning` enforces
 that the shared version line only moves through deliberate version-line preparations (such as the
 1.0.0-beta prep).
 
@@ -174,8 +195,12 @@ bun run changeset
 # the release machinery normalizes the published bump to a patch per release.
 ```
 
-See **Lockstep versioning** under [Releasing to Production](#5-releasing-to-production) and
-[docs/development/publish-verification.md](../docs/development/publish-verification.md).
+See [docs/development/publish-verification.md](../docs/development/publish-verification.md).
+
+> Note: `.changeset/config.json` keeps `baseBranch: "master"` even though contributors author
+> changesets on `develop`. The custom release flow (the version commit on `develop`, the Release
+> workflow) drives versioning directly, so the stock base-branch accumulation is intentionally bypassed;
+> treat the config value as release plumbing, not a branch-model statement.
 
 ## CI/CD Behavior
 
@@ -202,13 +227,13 @@ See **Lockstep versioning** under [Releasing to Production](#5-releasing-to-prod
 
 ### On Push to Master
 
-✅ Full CI pipeline PLUS:
-- Runs tests one more time
-- Bumps versions based on changesets
-- Updates CHANGELOG.md files
-- Creates git tags
-- Publishes to NPM
-- Creates GitHub releases
+✅ Full CI pipeline PLUS the Release workflow:
+- Publishes when the push carries a version bump not yet on npm, after the publish-readiness
+  checks, the tests and the fixed-versioning check
+- Opens a version PR instead when the push carries pending changesets (the hotfix path)
+- Creates the git tag and the GitHub release
+- Opens a `master` -> `develop` back-merge PR after every publish
+- Does nothing for a push with neither
 
 ## Hotfix Process (Emergency Only)
 
@@ -223,19 +248,17 @@ git checkout -b hotfix/critical-security-fix
 # Fix the issue and test thoroughly
 git commit -m "fix: critical security vulnerability"
 
-# Create changeset (usually patch)
+# Create changeset describing the fix
 bun run changeset
-# Select "patch" for version bump
+# Record the semver type that describes the change; the published bump is normalized
 
 # Push and create PR to master
 git push origin hotfix/critical-security-fix
 
 # After PR is merged to master:
-# 1. Release happens automatically
-# 2. Manually merge hotfix to develop:
-git checkout develop
-git merge master
-git push origin develop
+# 1. The Release workflow opens a version-bump PR; merging it publishes
+# 2. Merge the master -> develop back-merge PR the workflow opens
+#    (it carries the fix, the version bump and the changesets the release consumed)
 ```
 
 ## Changeset Best Practices
@@ -298,15 +321,13 @@ develop → feature/my-feature → PR → develop
 ### Scenario 2: Release to Production
 
 ```bash
-develop (with changesets) → PR → master → auto-release
+develop → version commit → promote PR → master → publish → back-merge PR → develop
 ```
 
 ### Scenario 3: Critical Hotfix
 
 ```bash
-master → hotfix/critical → PR → master → auto-release
-                                 ↓
-                              develop (manual merge)
+master → hotfix/critical → PR → master → version-bump PR → publish → back-merge PR → develop
 ```
 
 ### Scenario 4: Multiple Developers
@@ -316,7 +337,7 @@ Developer A: develop → feature/feature-a → PR → develop
 Developer B: develop → feature/feature-b → PR → develop
 Developer C: develop → fix/bug-fix → PR → develop
 
-Later: develop → PR → master → release v1.2.0
+Later: develop → version commit → promote PR → master → publish
 ```
 
 ## Troubleshooting
@@ -355,10 +376,9 @@ git push origin develop
 
 ## Summary
 
-1. **Daily work**: Feature branches → develop
-2. **Release prep**: Add changesets to develop
-3. **Release**: develop → master (triggers auto-release)
-4. **Emergency**: hotfix from master → master → develop
+1. **Daily work**: Feature branches → develop, with a changeset when a publishable package changes
+2. **Release**: version commit on develop → promote PR → master → publish → back-merge PR → develop
+3. **Emergency**: hotfix from master → master, then the same release path
 
 This workflow ensures:
 - Stable production branch (master)

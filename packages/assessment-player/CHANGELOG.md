@@ -1,5 +1,21 @@
 # @pie-qti/assessment-player
 
+## 1.0.0-beta.7
+
+### Patch Changes
+
+- Temporary release changeset: patch all publishable packages to keep lockstep versions.
+- Updated dependencies [284971e]
+- Updated dependencies [040203c]
+- Updated dependencies
+  - @pie-qti/section-player@1.0.0-beta.7
+  - @pie-qti/item-player@1.0.0-beta.7
+  - @pie-qti/assessment-toolkit@1.0.0-beta.7
+  - @pie-qti/i18n@1.0.0-beta.7
+  - @pie-qti/ims-cp-core@1.0.0-beta.7
+  - @pie-qti/qti-common@1.0.0-beta.7
+  - @pie-qti/qti-processing@1.0.0-beta.7
+
 ## 1.0.0-beta.6
 
 ### Patch Changes

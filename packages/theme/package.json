@@ -1,6 +1,6 @@
 {
   "name": "@pie-qti/theme",
-  "version": "1.0.0-beta.6",
+  "version": "1.0.0-beta.7",
   "description": "Shared PIE QTI theme tokens and CSS variable contracts",
   "type": "module",
   "main": "./dist/index.js",
@@ -23,7 +23,7 @@
   ],
   "license": "MIT",
   "devDependencies": {
-    "@biomejs/biome": "^2.6.8",
+    "@biomejs/biome": "^2.6.9",
     "typescript": "^6.0.3"
   },
   "exports": {

@@ -79,7 +79,7 @@ Orchestrates multi-item assessments:
 
 The player architecture separates QTI logic from UI rendering:
 
-- **Plugin system** (`QTIPlugin`) — Register custom extractors, components, and lifecycle hooks
+- **Plugin system** (`AssessmentItemDefinitionPlugin`) — Register custom extractors and components when building an item definition
 - **Registries** — Priority-based `ExtractionRegistry` and `ComponentRegistry`
 - **Typesetting hook** — Host-provided math rendering (KaTeX adapter included)
 - **Custom operators** — Support for `<customOperator>` elements
@@ -208,8 +208,10 @@ CI runs the main quality gates on PRs:
 
 Release behavior is lockstep and patch-only for publishable `packages/*`:
 
-- merges to `master` auto-generate a temporary patch changeset when needed for release PR prep
-- local full release flow: `bun run release:with-version`
+- a release is a version commit on `develop`, promoted to `master`, where the Release workflow
+  publishes through npm trusted publishing; see [.github/BRANCHING_STRATEGY.md](.github/BRANCHING_STRATEGY.md#5-releasing-to-production)
+- `bun run release:with-version` publishes from a local machine, without provenance, as the
+  fallback when the workflow cannot
 
 See [docs/development/publish-verification.md](docs/development/publish-verification.md) for full publish-readiness details.
 
@@ -230,6 +232,7 @@ bun run preview:pages
 
 - **[Architecture Guide](docs/ARCHITECTURE.md)** — System design, package map, extensibility, theming, and security
 - **[PRD Inventory](docs/prds/INVENTORY.md)** — Canonical rationale and acceptance criteria map
+- **[Domain Language](CONTEXT.md)** — Glossary, relationships, and aliases to avoid
 
 ### Players
 
@@ -254,6 +257,7 @@ bun run preview:pages
 
 - **[Custom Generators](packages/pie-to-qti2/CUSTOM-GENERATORS.md)** — Adding PIE model support
 - **[ACME Likert Plugin](packages/acme-likert-plugin/README.md)** — Player extensibility example
+- **[Assessment Player Extensibility](packages/assessment-player/EXTENSIBILITY.md)** — Backend, item-definition, security, and section-host contracts
 
 ---
 
