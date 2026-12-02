@@ -208,8 +208,10 @@ CI runs the main quality gates on PRs:
 
 Release behavior is lockstep and patch-only for publishable `packages/*`:
 
-- merges to `master` auto-generate a temporary patch changeset when needed for release PR prep
-- local full release flow: `bun run release:with-version`
+- a release is a version commit on `develop`, promoted to `master`, where the Release workflow
+  publishes through npm trusted publishing; see [.github/BRANCHING_STRATEGY.md](.github/BRANCHING_STRATEGY.md#5-releasing-to-production)
+- `bun run release:with-version` publishes from a local machine, without provenance, as the
+  fallback when the workflow cannot
 
 See [docs/development/publish-verification.md](docs/development/publish-verification.md) for full publish-readiness details.
 
