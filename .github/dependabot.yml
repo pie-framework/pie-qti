@@ -67,6 +67,11 @@ updates:
           - "svelte"
           - "@sveltejs/*"
           - "svelte-check"
+      # Bumped one at a time, the tiptap packages sat split across 3.32 and 3.34 until #512 aligned
+      # them; they share one ProseMirror schema, so they move together.
+      tiptap:
+        patterns:
+          - "@tiptap/*"
       # Group testing dependencies
       test-dependencies:
         patterns:
