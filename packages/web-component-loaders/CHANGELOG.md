@@ -1,5 +1,15 @@
 # @pie-qti/web-component-loaders
 
+## 1.0.0-beta.7
+
+### Patch Changes
+
+- Temporary release changeset: patch all publishable packages to keep lockstep versions.
+- Updated dependencies [284971e]
+- Updated dependencies [040203c]
+- Updated dependencies
+  - @pie-qti/player-elements@1.0.0-beta.7
+
 ## 1.0.0-beta.6
 
 ### Patch Changes
