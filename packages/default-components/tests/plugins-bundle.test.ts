@@ -49,15 +49,13 @@ describe('compiled plugin bundle', () => {
 	});
 
 	it('imports the published plugins entry and registers default custom elements', async () => {
-		const { CustomEvent, Element, HTMLElement, Node, Text, customElements, document, window } = parseHTML(
+		const { CustomEvent, HTMLElement, Node, customElements, document, window } = parseHTML(
 			'<!doctype html><html><body></body></html>'
 		);
 		const previousGlobals = {
 			CustomEvent: globalThis.CustomEvent,
-			Element: globalThis.Element,
 			HTMLElement: globalThis.HTMLElement,
 			Node: globalThis.Node,
-			Text: globalThis.Text,
 			customElements: globalThis.customElements,
 			document: globalThis.document,
 			window: globalThis.window,
@@ -66,10 +64,8 @@ describe('compiled plugin bundle', () => {
 		try {
 			Object.assign(globalThis, {
 				CustomEvent,
-				Element,
 				HTMLElement,
 				Node,
-				Text,
 				customElements,
 				document,
 				window,
