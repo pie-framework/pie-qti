@@ -13,9 +13,9 @@ export default defineConfig({
 		target: 'es2022',
 		lib: {
 			// A classic (IIFE) script, not an ES module: module scripts always fetch
-			// with CORS, and the sandboxed frame's opaque origin ("null") can never
-			// satisfy an origin check, so a module bundle fails to load on any static
-			// host that sends no CORS headers. A classic script needs no CORS, keeping
+			// with CORS from the sandboxed frame's opaque origin ("null"), so a module
+			// bundle fails to load on any static host that sends no CORS headers. A
+			// classic script needs no CORS, keeping
 			// the page deployable anywhere with no server configuration — the same bar
 			// the runner holds PCI module loading to. `index.html` references the
 			// bundle with a plain `<script src>`; the build copies it to dist verbatim.
