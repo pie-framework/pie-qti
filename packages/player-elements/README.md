@@ -24,8 +24,10 @@ published package declares `@pie-qti/item-player` as its runtime dependency; pac
 it automatically. Public declarations use framework-neutral browser contracts and do not expose
 Svelte types.
 
-The main `@pie-qti/player-elements` entry is registration-free and SSR-safe. Import constructors and
-definition helpers from `@pie-qti/player-elements/elements` for manual registration. Advanced hosts
+The main `@pie-qti/player-elements` entry is registration-free and SSR-safe: it carries the tag
+constants, parser helpers, and public types, and loads no Svelte. Import constructors, including
+`QtiItemPlayerElement`, and definition helpers from `@pie-qti/player-elements/elements` for manual
+registration, in browser-only code such as a client-side `import()`. Advanced hosts
 that provide their own interaction elements can import `@pie-qti/player-elements/register-players`
 to register only the four player/section elements.
 

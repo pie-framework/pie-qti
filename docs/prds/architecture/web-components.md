@@ -27,8 +27,9 @@ Three packages form the web component layer of the QTI player:
 This PRD describes the intended public contract. The following audit notes record the current implementation state:
 
 - `@pie-qti/player-elements/register` now owns a complete default runtime, including the player and
-  default interaction elements. Its main entry is registration-free and SSR-safe; manual/custom
-  interaction hosts use the explicitly browser-only `elements` or `register-players` subpaths.
+  default interaction elements. Its main entry is registration-free and SSR-safe and exports no
+  constructors; manual/custom interaction hosts use the explicitly browser-only `elements` or
+  `register-players` subpaths.
 - Svelte is bundled into the published JavaScript and is not installed by consumers. The public
   declaration facade is framework-neutral and does not expose `BaseSvelteMountElement`; its one
   deliberate package dependency is `@pie-qti/item-player`, which supplies the exact live
@@ -170,6 +171,13 @@ The component is included via `<ShadowBaseStyles />` at the top of each interact
 **Rationale:** The common host contract should be one loader call, not a list of internal packages the host must remember to import. The lower-level side-effect imports remain available for advanced consumers that supply custom interaction implementations or control registration order.
 **Alternatives considered:** Auto-registration on import of the main package entry point. Rejected because server-side transforms and headless consumers should not trigger browser custom-element registration.
 **Consequences:** Apps embedding the default runtime do not import `@pie-qti/default-components/plugins` directly. Custom renderer hosts use `@pie-qti/player-elements/elements` or `@pie-qti/player-elements/register-players` and register alternative components intentionally. The main package entry remains registration-free for SSR and non-browser tooling.
+
+### SSR-safe root entry loads no Svelte
+
+**Decision:** The `@pie-qti/player-elements` root exports tag constants, parser helpers, and types only. Every constructor, the item player's included, comes from the browser-only `/elements` subpath, and `@pie-qti/item-player/element-class` extends `HTMLElement` directly.
+**Rationale:** Since Svelte 5.59, a compiled component sets up the DOM (`window`, `Element.prototype`, `Node.prototype`) when its module loads. The bundles inline Svelte's browser build, so the server no-op Svelte resolves through export conditions never applies to them, and any compiled component reachable from the root makes it throw on import without a DOM.
+**Alternatives considered:** Keeping the item constructor in the root and loading its Svelte implementation on first connect. Rejected: first render becomes asynchronous and `submit()` returns nothing until the chunk loads, to keep an export that SSR code cannot use. Externalizing Svelte so the host's resolver picks the server no-op. Rejected: the elements stop being self-contained, and precompiled output would run against whatever Svelte version the host resolves.
+**Consequences:** `tests/ssr-entry.test.ts` imports both the source and the built root without browser globals, and fails when the built root's static import graph contains a Svelte runtime or compiled-component source. Svelte upgrades no longer depend on the client runtime staying inert at import.
 
 ### `parseJsonProp` as explicit call, not an automatic Svelte transform
 

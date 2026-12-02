@@ -1,6 +1,6 @@
+import * as root from '@pie-qti/player-elements';
 import {
 	QTI_ITEM_PLAYER_TAG,
-	QtiItemPlayerElement,
 	type QtiAssessmentBackend,
 	type QtiAssessmentItemDefinitionPlugin,
 	type QtiAssessmentSessionState,
@@ -12,9 +12,16 @@ import {
 } from '@pie-qti/player-elements';
 import {
 	QtiAssessmentPlayerElement,
+	QtiItemPlayerElement,
 	QtiSectionPlayerVerticalElement,
 } from '@pie-qti/player-elements/elements';
 import '@pie-qti/player-elements/register-players';
+
+// The SSR-safe root carries the item element's type only; its constructor is browser-only.
+// @ts-expect-error QtiItemPlayerElement is a type-only export of the root
+void root.QtiItemPlayerElement;
+const rootItem: root.QtiItemPlayerElement = new QtiItemPlayerElement();
+void rootItem;
 
 const state: QtiAssessmentSessionState = {
 	currentItemIdentifier: 'item-1',

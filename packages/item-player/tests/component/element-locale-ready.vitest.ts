@@ -1,6 +1,9 @@
-import { describe, expect, test } from 'bun:test';
 import { DefaultI18nProvider, type I18nProvider } from '@pie-qti/i18n';
+import { describe, expect, test } from 'vitest';
 import { PieQtiItemPlayerElement } from '../../src/element-class.js';
+
+const TAG = 'pie-qti-item-player-locale-ready';
+if (!customElements.get(TAG)) customElements.define(TAG, PieQtiItemPlayerElement);
 
 /**
  * A provider whose views stay loading until the test settles them. Every
