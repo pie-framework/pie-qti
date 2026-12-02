@@ -40,7 +40,8 @@ Runs on every push to `master` and `develop`, and on pull requests targeting tho
 
 ### Release (`release.yml`)
 
-Automatically creates release PRs and publishes packages to NPM using Changesets.
+Publishes the version commit a promotion from `develop` carries, using Changesets. The release
+steps are in [BRANCHING_STRATEGY.md](../BRANCHING_STRATEGY.md#5-releasing-to-production).
 
 **Triggers:**
 - Push to `master` branch with changes in `.changeset/`, `packages/`, `tools/`, `package.json`,
@@ -48,11 +49,15 @@ Automatically creates release PRs and publishes packages to NPM using Changesets
 - Manual dispatch with an explicit release intent
 
 **Features:**
-- Creates version bump PRs when changesets are detected
-- Publishes to NPM when version bump PR is merged
-- Opens a `master` -> `develop` back-merge PR after every publish, so `develop` picks up the bumped
-  versions and drops the changesets the release consumed. `GITHUB_TOKEN` opens it, so a maintainer
-  approves its workflow runs; merge it with a merge commit before the next promotion to `master`
+- Publishes when the push carries a version bump not yet on npm, after `verify:publish`, the tests
+  and `check:fixed-versioning:full`
+- Opens a version PR instead when the push carries pending changesets (the hotfix path); merging
+  that PR publishes
+- Does nothing for a push with neither
+- Opens a `master` -> `develop` back-merge PR after every publish: it carries the squashed
+  promotion back into `develop`'s history, and after a hotfix release also the version bump and the
+  changesets it consumed. `GITHUB_TOKEN` opens it, so a maintainer approves its workflow runs; merge
+  it with a merge commit before the next promotion to `master`
 - Marks the GitHub release as a prerelease when the published version is a prerelease
   (e.g. `1.0.0-beta.N`)
 - Sends Slack notifications on publish success/failure (when the Slack secrets are configured)
@@ -91,10 +96,9 @@ subpath deployment) is **not set by any workflow**. CI always deploys the custom
 
 ### 1. NPM Publishing
 
-Publishing uses npm OIDC trusted publishing — no `NPM_TOKEN` secret is needed. New packages must
-have a trusted-publisher record claimed on npmjs.com before their first release; see
-[docs/development/trusted-publishing.md](../../docs/development/trusted-publishing.md) and the
-`bun run trusted-publishers` helper.
+Publishing uses npm OIDC trusted publishing — no `NPM_TOKEN` secret is needed. A new package's
+first publish is a manual, credentialed one, after which its trusted-publisher record can be
+claimed; see [docs/development/trusted-publishing.md](../../docs/development/trusted-publishing.md#adding-a-publishable-package).
 
 ### 2. Changesets Workflow
 

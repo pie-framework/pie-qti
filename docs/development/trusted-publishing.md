@@ -20,7 +20,7 @@ bun run trusted-publishers -- --apply --only @pie-qti/theme
 
 Notes:
 
-- Requires npm >= 12 for `npm trust`. The script bootstraps npm 12 into a temp prefix rather
+- `npm trust` needs npm 11.15 or later. The script bootstraps npm 12 into a temp prefix rather
   than upgrading your global npm.
 - Every `npm trust` call is 2FA-protected and npm does not reuse the authentication between
   invocations, so expect **one OTP prompt per package** — for reads as well as writes. That is
@@ -31,19 +31,33 @@ Notes:
 ## Adding a publishable package
 
 Versioning is fixed (see [`.changeset/config.json`](../../.changeset/config.json)), so a
-release publishes the whole fixed group together and npm authenticates the run as a whole. A
-newly added package has no trusted publisher of its own, so the release publishes its siblings
-and fails that one package with `ENEEDAUTH` — leaving the registry split across two versions
-and git holding a version that was never fully published.
+release publishes the whole fixed group under OIDC, and every package needs a trusted-publisher
+record of its own. A release that reaches a package without one publishes its siblings and fails
+that package with `ENEEDAUTH`, leaving the registry split across two versions and git holding a
+version that was never fully published.
 
-So claim the record **before** the package's first release:
+A record attaches only to a package already on the registry: npm lists "Package must exist" as a
+prerequisite of `npm trust`, which fails with `E404 Package not found` for a never-published name.
+A new package therefore goes out in this order, before the release that would carry it:
 
-```bash
-npm login
-bun run trusted-publishers -- --apply --only @pie-qti/<new-package>
-```
+1. Publish it once by hand with `npm login` credentials: that one package, at the fixed group's
+   version, with its `workspace:` ranges resolved, under the `beta` dist-tag while pre mode is
+   active. This publish carries no provenance.
+2. Claim its record. npm requires a new record's first successful publish within two days, so
+   claim it shortly before the next release:
 
-Renaming a publishable package counts as adding one: the new name needs its own record.
+   ```bash
+   bun run trusted-publishers -- --apply --only @pie-qti/<new-package>
+   ```
+
+3. Release as usual; from then on the package publishes with the group.
+
+This repository has no script for step 1. Sibling repo `pie-players` has one
+(`pie-players/scripts/bootstrap-package.mjs`: preflight, first publish, manifest restore and the
+claim); port it before this repository next adds a package.
+
+Renaming a publishable package counts as adding one: the new name needs its own first publish and
+record.
 
 Nothing in CI catches a missing record. The credential preflight has no credential to check in
 OIDC mode, and asking npm which packages have records costs an OTP each, so no runner can

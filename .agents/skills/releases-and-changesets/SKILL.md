@@ -1,6 +1,6 @@
 ---
 name: releases-and-changesets
-description: Use when creating `.changeset/*.md`, adding a publishable `@pie-qti/*` package, choosing a release bump, running `bun run version`, `bun run release`, `bun run release:with-version`, or preparing fixed-version package publishing.
+description: Use when creating `.changeset/*.md`, adding a publishable `@pie-qti/*` package, choosing a release bump, cutting a release (the version commit on `develop` and its promotion to `master`), running `bun run version`, `bun run release` or `bun run release:with-version`, or preparing fixed-version package publishing.
 ---
 
 # Releases And Changesets
@@ -11,7 +11,7 @@ Author changesets and prepare releases under this repo's fixed-version publishin
 
 - `.changeset/config.json` defines the fixed package group and ignored private apps.
 - `scripts/publish-policy.json` defines publishable workspace roots and package metadata requirements.
-- `scripts/create-temporary-release-changeset.mjs` writes a temporary patch changeset for every publishable package during `release:with-version`.
+- `scripts/create-temporary-release-changeset.mjs` writes a temporary patch changeset for every publishable package; the version commit runs it first so the whole group moves together.
 - `scripts/check-fixed-versioning.mjs` verifies that the fixed group matches the publishable package set and that publishable package versions stay aligned.
 - `package.json` scripts define the canonical release commands.
 
@@ -49,6 +49,22 @@ When adding a package that will publish to npm:
 3. Ensure package metadata satisfies `bun run check:package-metadata`.
 4. Ensure exports and publish surface satisfy `bun run check:publish-surface`, `bun run check:pack-exports`, and `bun run check:pack-smoke`.
 5. Add a changeset for the new package.
+6. Before the release that would carry it, publish it once by hand and then claim its trusted-publisher record. `npm trust` accepts only a package already on the registry, so its first publish cannot go through OIDC; the order is in `docs/development/trusted-publishing.md`.
+
+## Cutting A Release
+
+A release is a version commit on `develop`, promoted to `master` by a squash-merged PR; merging the promotion makes `.github/workflows/release.yml` publish every package in the fixed group through npm OIDC trusted publishing, with provenance. The steps are in `.github/BRANCHING_STRATEGY.md` under "Releasing to Production". The version commit is:
+
+```sh
+bun ./scripts/create-temporary-release-changeset.mjs
+bun run version
+bun run restore:workspace-ranges
+bun run verify:publish   # also rebuilds tools/cli/oclif.manifest.json at the new version
+git add -A
+git commit -m "chore(release): version packages (beta)"
+```
+
+Push it, and promote only once CI is green on it. Promote straight after the version commit: a changeset merged to `develop` in between makes the workflow open a version PR instead of publishing. Pushing the version commit and promoting are the maintainer's calls.
 
 ## Commands
 
@@ -58,7 +74,7 @@ When adding a package that will publish to npm:
 | `bun run version` | Apply pending changesets to package versions and changelogs. |
 | `bun run verify:publish` | Full build plus publish preflight. |
 | `bun run verify:publish:quick` | Publish preflight without the initial build. |
-| `bun run release:with-version` | Canonical local release command: temporary all-package changeset, version, restore workspace ranges, auth check, publish verification, tests, release, restore ranges. |
+| `bun run release:with-version` | Non-OIDC fallback for when the Release workflow cannot publish: versions and publishes from this machine with `npm login` or a token, without provenance. Run only when the maintainer asks. |
 | `bun run release` | Lower-level publish wrapper used by `release:with-version`; do not run directly unless the maintainer asks. |
 
 ## During the 1.0.0-beta pre mode
@@ -73,7 +89,7 @@ for p in $(jq -r '.fixed[0][]' .changeset/config.json); do
 done
 ```
 
-Verify afterwards with `npm view @pie-qti/<pkg> dist-tags`. A brand-new package must be published once before `npm trust github` accepts its trusted-publisher configuration; its first release cannot go through OIDC.
+Verify afterwards with `npm view @pie-qti/<pkg> dist-tags`.
 
 ## Preflight
 
@@ -90,6 +106,6 @@ Run release commands with full sandbox permissions when browser-bound tests or n
 ## Do Not
 
 - Do not remove a package from `.changeset/config.json` to unblock a release.
-- Do not publish with `npm publish` directly.
+- Do not publish with `npm publish` directly, except a new package's first publish (`docs/development/trusted-publishing.md`).
 - Do not leave workspace ranges rewritten after a failed version or release step; run `bun run restore:workspace-ranges` if needed.
 - Do not copy the `pie-players` patch-only rule blindly if the maintainer explicitly chooses a different `pie-qti` bump policy.
