@@ -164,7 +164,7 @@
         "@biomejs/biome": "^2.6.9",
         "@sveltejs/vite-plugin-svelte": "^7.3.1",
         "@tiptap/core": "3.34.0",
-        "@tiptap/extension-mathematics": "3.34.0",
+        "@tiptap/extension-mathematics": "3.35.1",
         "@tiptap/extension-placeholder": "3.34.0",
         "@tiptap/starter-kit": "3.34.0",
         "@types/node": "^26.6.11",
@@ -1005,7 +1005,7 @@
 
     "@tiptap/extension-list-keymap": ["@tiptap/extension-list-keymap@3.34.0", "", { "peerDependencies": { "@tiptap/extension-list": "3.34.0" } }, "sha512-QG3gBIb9bbbfKNDw/ilJRl0urybJ1u+zzI5oTiDq4zVr86pROi7lPG0qj1bTW2uM3e519KLEYAJMhP6/m9SzkQ=="],
 
-    "@tiptap/extension-mathematics": ["@tiptap/extension-mathematics@3.34.0", "", { "peerDependencies": { "@tiptap/core": "3.34.0", "@tiptap/pm": "3.34.0", "katex": "^0.16.4 || ^0.17.0 || ^0.18.0" } }, "sha512-zuUY2/h1o5n0nRIvxRFVCqWhpqoxTPt60/BhYLg7W+vTqPt/8ew7D47au6axjWxPx1bQMAxWpzvfSjNk0lsxjg=="],
+    "@tiptap/extension-mathematics": ["@tiptap/extension-mathematics@3.35.1", "", { "peerDependencies": { "@tiptap/core": "3.35.1", "@tiptap/pm": "3.35.1", "katex": "^0.16.4 || ^0.17.0 || ^0.18.0" } }, "sha512-hdmAKNz6cF7adOm2arJvscEuObJJ2kP0OTvtb65kgNLoukr1txSQEMKDKQGCNeTbaKEQEzbSmL6x3Wa7UySlbg=="],
 
     "@tiptap/extension-ordered-list": ["@tiptap/extension-ordered-list@3.34.0", "", { "peerDependencies": { "@tiptap/extension-list": "3.34.0" } }, "sha512-wFTfwBDKPowFwOH3VIXr1Oq3HbAa81OxslC9PW3ckEfAn9ckYXN/BWqGch87JLBPvLkW6NFYOwPD0OmwtnUBVA=="],
 
