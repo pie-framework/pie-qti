@@ -20,8 +20,8 @@
     "decimal.js": "^10.6.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.8",
-    "@types/node": "^26.6.6",
+    "@biomejs/biome": "^2.6.9",
+    "@types/node": "^26.6.11",
     "typescript": "^6.0.3"
   },
   "exports": {

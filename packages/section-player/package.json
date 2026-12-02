@@ -38,9 +38,9 @@
     "@pie-qti/qti-common": "workspace:*"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.8",
+    "@biomejs/biome": "^2.6.9",
     "@sveltejs/vite-plugin-svelte": "^7.3.1",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "jsdom": "^31.0.1",
     "linkedom": "^0.18.15",
     "svelte": "^5.57.3",
