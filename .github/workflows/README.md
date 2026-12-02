@@ -191,12 +191,3 @@ When updating workflows:
 2. Create a PR to test workflows in isolation
 3. Check all jobs complete successfully
 4. Update this README if workflow behavior changes
-
-### Known version drift (parked)
-
-`slackapi/slack-github-action` is pinned at two different majors: `@v1.27.0` in `deploy-pages.yml`
-and `pr-notifications.yml` (env-var style: `SLACK_WEBHOOK_URL` / `SLACK_WEBHOOK_TYPE`) versus
-`@v3.0.1` in `release.yml` (`webhook:` / `webhook-type:` input style). Both invocation styles are
-incompatible between majors — v1 renames v3's inputs — so aligning them is a deliberate follow-up
-(parked in the 2026-11 round-3 review), not an accident to fix in passing. Do not bump one without
-the other.

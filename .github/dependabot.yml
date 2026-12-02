@@ -26,6 +26,16 @@ updates:
       day: "monday"
       time: "09:00"
       timezone: "America/New_York"
+    # @playwright/test is pinned to 1.64.1 in apps/demo: 1.65.x's Firefox 159 crashes the
+    # page in pointer-interaction-alternatives.pw.ts (see apps/demo/playwright.config.ts).
+    # Remove this ignore together with the pin once a release passes that test on Firefox.
+    ignore:
+      - dependency-name: "@playwright/test"
+        versions: [">=1.65.0"]
+      - dependency-name: "playwright"
+        versions: [">=1.65.0"]
+      - dependency-name: "playwright-core"
+        versions: [">=1.65.0"]
     open-pull-requests-limit: 10
     labels:
       - "dependencies"
