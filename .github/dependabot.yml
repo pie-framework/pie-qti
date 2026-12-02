@@ -60,6 +60,13 @@ updates:
       pie-players:
         patterns:
           - "@pie-players/*"
+      # SvelteKit and the Vite plugin raise their svelte floor in step with the compiler, and
+      # player-elements' SSR test covers a compiler change, so the family lands as one PR.
+      svelte:
+        patterns:
+          - "svelte"
+          - "@sveltejs/*"
+          - "svelte-check"
       # Group testing dependencies
       test-dependencies:
         patterns:

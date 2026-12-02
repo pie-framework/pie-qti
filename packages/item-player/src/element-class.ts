@@ -3,7 +3,8 @@
  *
  * Import `@pie-qti/item-player/element` when registration side effects are
  * desired. Browser runtimes that own registration can import this module and
- * define the class themselves.
+ * define the class themselves. Browser-only: the compiled Svelte component it
+ * imports sets up the DOM when the module loads.
  */
 
 import type { ResolvedItemDeliveryContext } from '@pie-qti/ims-cp-core';
@@ -33,8 +34,6 @@ import type {
 	QTIRole,
 	ScoringResult,
 } from './types/index.js';
-
-const HTMLElementBase: typeof HTMLElement = globalThis.HTMLElement ?? (class {} as typeof HTMLElement);
 
 export type PieQtiItemPlayerResponseMap = Record<string, unknown>;
 export type PieQtiItemPlayerSubmissionResult = ScoringResult | AdaptiveAttemptResult;
@@ -102,7 +101,7 @@ type ItemPlayerComponentInstance = {
 	submit(countAttempt?: boolean): PieQtiItemPlayerSubmissionResult | undefined;
 };
 
-export class PieQtiItemPlayerElement extends HTMLElementBase {
+export class PieQtiItemPlayerElement extends HTMLElement {
 	static get observedAttributes() {
 		return ['item-xml', 'qti-role', 'disabled', 'locale', 'show-feedback', 'show-solution'];
 	}

@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test';
+import { describe, expect, test } from 'vitest';
 import { PieQtiItemPlayerElement } from '../../src/element-class.js';
 
 describe('<pie-qti-item-player> locale attribute', () => {
