@@ -4,11 +4,20 @@
  * the editable regions includable by the next pass.
  */
 
-import { describe, expect, mock, test } from 'bun:test';
+import { afterAll, describe, expect, mock, test } from 'bun:test';
+import autoRender from 'katex/contrib/auto-render';
 import { parseHTML } from 'linkedom';
 import { typesetMathInElement } from '../src/index.js';
 
 const EDITOR_IGNORE_CLASS = 'katex-ignore-editor';
+
+// `mock.module` outlives this file: `bun test` runs every test file in one process, so the
+// stub below would otherwise render the math of whichever files run after it. The import is
+// a live binding that the mock rewrites, so the real function is copied out before it runs.
+const realAutoRender = autoRender;
+afterAll(() => {
+	mock.module('katex/contrib/auto-render', () => ({ default: realAutoRender }));
+});
 
 function makeRoot(html: string): HTMLElement {
 	const { document, HTMLElement, Node } = parseHTML(
