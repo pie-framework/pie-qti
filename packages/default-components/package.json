@@ -32,11 +32,11 @@
     "@pie-qti/item-player": "workspace:*",
     "@pie-qti/qti-common": "workspace:*",
     "@pie-qti/qti-processing": "workspace:*",
-    "mathlive": "^0.111.1"
+    "mathlive": "^0.111.4"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.9",
-    "@sveltejs/vite-plugin-svelte": "^7.3.2",
+    "@biomejs/biome": "^2.6.10",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@tiptap/core": "3.35.1",
     "@tiptap/extension-mathematics": "3.35.1",
     "@tiptap/extension-placeholder": "3.35.1",
@@ -44,10 +44,10 @@
     "@types/node": "^26.6.11",
     "jsdom": "^31.0.1",
     "linkedom": "^0.18.15",
-    "svelte": "^5.60.0",
-    "svelte-check": "^4.7.8",
+    "svelte": "^5.60.1",
+    "svelte-check": "^4.7.9",
     "typescript": "^6.0.3",
-    "vite": "^8.4.0",
+    "vite": "^8.4.1",
     "vitest": "^5.1.2"
   },
   "exports": {

@@ -41,7 +41,7 @@
   },
   "dependencies": {
     "@pie-qti/logger": "workspace:*",
-    "node-html-parser": "^9.0.7"
+    "node-html-parser": "^9.0.10"
   },
   "devDependencies": {
     "typescript": "^6.0.3"

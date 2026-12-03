@@ -20,17 +20,17 @@
 		"prepack": "bun run build && oclif manifest"
 	},
 	"dependencies": {
-		"@oclif/core": "^5.1.8",
+		"@oclif/core": "^5.1.15",
 		"@pie-qti/ims-cp-node": "workspace:*",
 		"@pie-qti/logger": "workspace:*",
 		"@pie-qti/to-pie": "workspace:*",
 		"@pie-qti/transform-core": "workspace:*",
 		"@pie-qti/transform-types": "workspace:*",
-		"node-html-parser": "^9.0.7"
+		"node-html-parser": "^9.0.10"
 	},
 	"devDependencies": {
 		"@types/node": "^26.6.11",
-		"oclif": "^6.0.15",
+		"oclif": "^6.0.19",
 		"typescript": "^6.0.3"
 	},
 	"engines": {
