@@ -39,7 +39,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",
-    "@sveltejs/vite-plugin-svelte": "^7.3.1",
+    "@sveltejs/vite-plugin-svelte": "^7.3.2",
     "@types/node": "^26.6.11",
     "jsdom": "^31.0.1",
     "linkedom": "^0.18.15",
