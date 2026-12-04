@@ -8,7 +8,6 @@
 import type { PieItem } from '@pie-qti/transform-types';
 import type { HTMLElement } from 'node-html-parser';
 import { parse } from 'node-html-parser';
-import { v4 as uuid } from 'uuid';
 import { unwrapCdataSections } from '../utils/cdata.js';
 import { createInvalidContentError } from '../utils/qti-errors.js';
 
@@ -63,7 +62,7 @@ export function transformPassage(
     );
   }
 
-  const modelId = uuid();
+  const modelId = crypto.randomUUID();
 
   const pieItem: PieItem = {
     id: itemId,

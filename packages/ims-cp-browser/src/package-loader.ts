@@ -2,10 +2,10 @@
  * Browser-based ZIP package extraction and manifest resolution
  */
 
-import JSZip from 'jszip';
 import { parseManifest } from '@pie-qti/ims-cp-core/manifest-parser';
 import type { ParsedManifest } from '@pie-qti/ims-cp-core/manifest-parser';
 import { DEFAULT_ARCHIVE_EXTRACTION_LIMITS, exceedsCompressionRatio, resolveArchiveLimit, resolveCheckedPackagePath } from '@pie-qti/ims-cp-core';
+import { listZipEntries, readZipEntry } from '@pie-qti/ims-cp-core/archive-zip';
 import { toPosixPath, dirname } from './path-utils.js';
 import type { VirtualFile, ExtractOptions } from './types.js';
 
@@ -52,57 +52,49 @@ export async function extractPackage(
 		throw new Error(`Package exceeds maximum compressed size (${maxCompressedSize} bytes)`);
 	}
 
-	const zip = await JSZip.loadAsync(file);
+	const archive = await readInputBytes(file);
+	const entries = listZipEntries(archive);
 	const files = new Map<string, VirtualFile>();
 
-	let entryCount = 0;
 	let fileCount = 0;
 	let advertisedTotalSize = 0;
 	let actualTotalSize = 0;
 
 	// Reject from central-directory metadata before inflating any entry. Actual
 	// output is checked again below because metadata must not be trusted alone.
-	for (const zipEntry of Object.values(zip.files)) {
-		entryCount++;
-		if (entryCount > maxEntries) {
-			throw new Error(`Package exceeds maximum entry count (${maxEntries})`);
-		}
-		if (zipEntry.dir) continue;
-
-		const sizes = getZipEntrySizes(zipEntry);
+	if (entries.length > maxEntries) {
+		throw new Error(`Package exceeds maximum entry count (${maxEntries})`);
+	}
+	for (const entry of entries) {
+		if (entry.directory) continue;
+		const name = toPosixPath(entry.name);
 		if (
-			(sizes.uncompressed !== null &&
-				(!Number.isSafeInteger(sizes.uncompressed) || sizes.uncompressed < 0)) ||
-			(sizes.compressed !== null &&
-				(!Number.isSafeInteger(sizes.compressed) || sizes.compressed < 0))
+			!Number.isSafeInteger(entry.uncompressedSize) ||
+			entry.uncompressedSize < 0 ||
+			!Number.isSafeInteger(entry.compressedSize) ||
+			entry.compressedSize < 0
 		) {
-			throw new Error(`Zip entry has invalid size metadata: ${toPosixPath(zipEntry.name)}`);
+			throw new Error(`Zip entry has invalid size metadata: ${name}`);
 		}
-		if (sizes.uncompressed !== null) {
-			if (sizes.uncompressed > maxFileSize) {
-				throw new Error(`File ${toPosixPath(zipEntry.name)} exceeds maximum file size (${maxFileSize} bytes)`);
-			}
-			advertisedTotalSize += sizes.uncompressed;
-			if (advertisedTotalSize > maxTotalUncompressedSize) {
-				throw new Error(
-					`Package exceeds maximum total uncompressed size (${maxTotalUncompressedSize} bytes)`,
-				);
-			}
+		if (entry.uncompressedSize > maxFileSize) {
+			throw new Error(`File ${name} exceeds maximum file size (${maxFileSize} bytes)`);
 		}
-		if (
-			sizes.uncompressed !== null &&
-			sizes.compressed !== null &&
-			exceedsCompressionRatio(sizes.uncompressed, sizes.compressed, maxCompressionRatio)
-		) {
-			throw new Error(`File ${toPosixPath(zipEntry.name)} exceeds maximum compression ratio (${maxCompressionRatio})`);
+		advertisedTotalSize += entry.uncompressedSize;
+		if (advertisedTotalSize > maxTotalUncompressedSize) {
+			throw new Error(
+				`Package exceeds maximum total uncompressed size (${maxTotalUncompressedSize} bytes)`,
+			);
+		}
+		if (exceedsCompressionRatio(entry.uncompressedSize, entry.compressedSize, maxCompressionRatio)) {
+			throw new Error(`File ${name} exceeds maximum compression ratio (${maxCompressionRatio})`);
 		}
 	}
 
-	// Extract all files
-	for (const [relativePath, zipEntry] of Object.entries(zip.files)) {
-		if (zipEntry.dir) continue;
+	const textDecoder = new TextDecoder();
+	for (const entry of entries) {
+		if (entry.directory) continue;
 
-		const posixPath = toPosixPath(relativePath);
+		const posixPath = toPosixPath(entry.name);
 		if (!resolveCheckedPackagePath(undefined, posixPath)) {
 			continue;
 		}
@@ -112,47 +104,28 @@ export async function extractPackage(
 			throw new Error(`Package exceeds maximum file count (${maxFiles})`);
 		}
 
-		const advertisedSize = getZipEntrySizes(zipEntry).uncompressed;
-		if (advertisedSize !== null && advertisedSize > maxFileSize) {
-			throw new Error(`File ${posixPath} exceeds maximum file size (${maxFileSize} bytes)`);
+		// An entry never inflates past its advertised size, which the checks above bounded.
+		const data = readZipEntry(archive, entry);
+		actualTotalSize += data.byteLength;
+		if (actualTotalSize > maxTotalUncompressedSize) {
+			throw new Error(
+				`Package exceeds maximum total uncompressed size (${maxTotalUncompressedSize} bytes)`,
+			);
 		}
 
-		const isText = isTextFile(posixPath);
-
-		if (isText) {
-			const content = await zipEntry.async('string');
-			const size = new TextEncoder().encode(content).byteLength;
-			if (size > maxFileSize) {
-				throw new Error(`File ${posixPath} exceeds maximum file size (${maxFileSize} bytes)`);
-			}
-			actualTotalSize += size;
-			if (actualTotalSize > maxTotalUncompressedSize) {
-				throw new Error(
-					`Package exceeds maximum total uncompressed size (${maxTotalUncompressedSize} bytes)`,
-				);
-			}
+		if (isTextFile(posixPath)) {
 			files.set(posixPath, {
 				path: posixPath,
-				content,
+				content: textDecoder.decode(data),
 				type: 'text',
-				size,
+				size: data.byteLength,
 			});
 		} else {
-			const blob = await zipEntry.async('blob');
-			if (blob.size > maxFileSize) {
-				throw new Error(`File ${posixPath} exceeds maximum file size (${maxFileSize} bytes)`);
-			}
-			actualTotalSize += blob.size;
-			if (actualTotalSize > maxTotalUncompressedSize) {
-				throw new Error(
-					`Package exceeds maximum total uncompressed size (${maxTotalUncompressedSize} bytes)`,
-				);
-			}
 			files.set(posixPath, {
 				path: posixPath,
-				content: blob,
+				content: new Blob([data as Uint8Array<ArrayBuffer>]),
 				type: 'binary',
-				size: blob.size,
+				size: data.byteLength,
 			});
 		}
 	}
@@ -173,6 +146,15 @@ export async function extractPackage(
 	return { files, manifestXml, manifestPath };
 }
 
+async function readInputBytes(input: unknown): Promise<Uint8Array> {
+	if (input instanceof Uint8Array) return input;
+	if (input instanceof ArrayBuffer) return new Uint8Array(input);
+	if (typeof (input as Blob)?.arrayBuffer === 'function') {
+		return new Uint8Array(await (input as Blob).arrayBuffer());
+	}
+	throw new Error('Package input must be a File, Blob, ArrayBuffer or Uint8Array');
+}
+
 function getInputSize(input: unknown): number | null {
 	if (typeof (input as { size?: unknown })?.size === 'number') {
 		return (input as { size: number }).size;
@@ -181,20 +163,6 @@ function getInputSize(input: unknown): number | null {
 		return (input as { byteLength: number }).byteLength;
 	}
 	return null;
-}
-
-
-function getZipEntrySizes(zipEntry: JSZip.JSZipObject): {
-	compressed: number | null;
-	uncompressed: number | null;
-} {
-	const data = (zipEntry as unknown as {
-		_data?: { compressedSize?: unknown; uncompressedSize?: unknown };
-	})._data;
-	return {
-		compressed: typeof data?.compressedSize === 'number' ? data.compressedSize : null,
-		uncompressed: typeof data?.uncompressedSize === 'number' ? data.uncompressedSize : null,
-	};
 }
 
 

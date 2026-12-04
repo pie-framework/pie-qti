@@ -6,7 +6,6 @@
 
 import type { PieExtendedTextModel, PieItem } from '@pie-qti/transform-types';
 import type { HTMLElement } from 'node-html-parser';
-import { v4 as uuidv4 } from 'uuid';
 import { extractPromptForInteraction } from '../utils/prompt-extraction.js';
 import { createMissingInteractionError } from '../utils/qti-errors.js';
 
@@ -63,7 +62,7 @@ export async function transformExtendedResponseInteraction(
   itemId: string,
   options: ExtendedResponseOptions = {}
 ): Promise<PieItem> {
-  const uuid = uuidv4();
+  const uuid = crypto.randomUUID();
   const { baseId } = options;
 
   // Get response identifier

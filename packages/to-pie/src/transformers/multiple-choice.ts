@@ -6,7 +6,6 @@
 
 import type { PieItem, PieMultipleChoiceModel } from '@pie-qti/transform-types';
 import type { HTMLElement } from 'node-html-parser';
-import { v4 as uuidv4 } from 'uuid';
 import { mapChoiceLayout, type PieChoiceLayout } from '../utils/choice-layout.js';
 import { cleanTransformHtml, extractPromptForInteraction } from '../utils/prompt-extraction.js';
 import { createMissingElementError, createMissingInteractionError } from '../utils/qti-errors.js';
@@ -65,7 +64,7 @@ export async function transformMultipleChoiceInteraction(
   itemId: string,
   options: MultipleChoiceOptions = {}
 ): Promise<PieItem> {
-  const uuid = uuidv4();
+  const uuid = crypto.randomUUID();
   const { baseId } = options;
 
   // Get response identifier

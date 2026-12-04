@@ -83,15 +83,15 @@ export async function analyzeQtiPackage(packagePath: string): Promise<AnalysisRe
   return result;
 }
 
-import { Args, Command, Flags } from '@oclif/core';
+import { Args, Command, Flags } from '../cli/command.js';
 
 export default class AnalyzeQti extends Command {
   static override description = 'Analyze a QTI package directory or ZIP and summarize interactions, passages, and issues';
 
   static override examples = [
-    '<%= config.bin %> <%= command.id %> ./some-qti-package-dir',
-    '<%= config.bin %> <%= command.id %> ./some-package.zip',
-    '<%= config.bin %> <%= command.id %> ./some-dir --output report.md',
+    './some-qti-package-dir',
+    './some-package.zip',
+    './some-dir --output report.md',
   ];
 
   static override flags = {
@@ -561,6 +561,3 @@ function isSupported(type: string): boolean {
 
   return supported.includes(type) || experimental.includes(type);
 }
-
-// Note: This file is an Oclif command module. Keep it free of top-level side effects so
-// the CLI can discover commands by scanning `dist/commands` generically.

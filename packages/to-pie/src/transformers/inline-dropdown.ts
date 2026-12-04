@@ -8,7 +8,6 @@
 import type { PieItem } from '@pie-qti/transform-types';
 import type { HTMLElement } from 'node-html-parser';
 import { parse } from 'node-html-parser';
-import { v4 as uuid } from 'uuid';
 import { resolveNodeWindow, serializeNodesWithReplacements } from '../utils/markup-extraction.js';
 import { promptContent } from '../utils/prompt-extraction.js';
 import { createMissingElementError, createMissingInteractionError } from '../utils/qti-errors.js';
@@ -112,7 +111,7 @@ export function transformInlineDropdownInteractions(
   // Extract rationale from feedbackInline if present
   const rationale = options?.rationale || extractRationale(itemBody);
 
-  const modelId = uuid();
+  const modelId = crypto.randomUUID();
   const scoring = deriveItemScoring(document);
 
   const pieItem: PieItem = {

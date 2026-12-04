@@ -1,10 +1,9 @@
 /**
  * Shared archive-extraction safety policy.
  *
- * Single authority for the zip-bomb guardrails applied by the three archive
- * engines (@pie-qti/ims-cp-browser jszip, @pie-qti/ims-cp-node unzipper,
- * @pie-qti/storage adm-zip). The engines differ per platform by necessity;
- * the limits, validation, and ratio math must not drift between them.
+ * Single authority for the zip-bomb guardrails that @pie-qti/ims-cp-browser and
+ * @pie-qti/ims-cp-node apply over the shared reader in ./zip.ts: the limits,
+ * validation, and ratio math must not drift between them.
  */
 
 /** Guardrail limits for extracting untrusted archives. */

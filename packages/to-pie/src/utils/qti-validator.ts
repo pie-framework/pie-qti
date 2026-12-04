@@ -8,11 +8,10 @@
  *    can *introduce*: a host transform that emits broken XML ahead of conversion must not
  *    reach it. Every later check reads the document as a parsed or schema-matched tree,
  *    so running them over malformed XML reports misleading detail about a document that
- *    cannot be parsed at all. `fast-xml-parser` runs first for its tag-level messages;
- *    libxml2 (`xmllint-wasm`, no schema) then decides, because `fast-xml-parser` accepts
+ *    cannot be parsed at all. libxml2 (`xmllint-wasm`, no schema) decides: it rejects
  *    undeclared entities, `]]>` in content, `<` in attribute values and control
- *    characters. Over 1,950 corpus items libxml2 rejects 3 that `fast-xml-parser`
- *    accepts: `&mdash;` with no DTD (TCI) and `<mfenced open="<">` (McGraw Hill, 2).
+ *    characters, which lenient parsers accept. When the wasm processor cannot run,
+ *    xmldom's fatal errors stand in, so mismatched tags still never pass.
  * 2. **Structural rules** — QTI-specific checks that give a far better message than the
  *    schema's equivalent. Only the ones nothing downstream can recover from are *errors*:
  *    a missing root element is, a missing `identifier` is **not** (the conversion derives
@@ -54,7 +53,7 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { XMLValidator } from 'fast-xml-parser';
+import { DOMParser } from '@xmldom/xmldom';
 import { memoryPages, validateXML } from 'xmllint-wasm';
 
 export interface ValidationResult {
@@ -249,32 +248,12 @@ export class QtiValidator {
     const results = new Map<string, ValidationResult>();
     const schemaCandidates: BatchDocument[] = [];
 
-    const parsed: Array<{ key: string; xml: string }> = [];
     for (const document of documents) {
-      const result: ValidationResult = {
-        valid: true,
-        errors: [],
-        warnings: [],
-        schemaValidated: false,
-      };
-      results.set(document.key, result);
-
-      // Tier 1: a real parse. Fatal, and it short-circuits the rest.
-      const wellFormed = XMLValidator.validate(document.xml, { allowBooleanAttributes: true });
-      if (wellFormed !== true) {
-        result.valid = false;
-        result.errors.push({
-          message: `XML is not well-formed: ${wellFormed.err.msg}`,
-          level: 'fatal',
-          ...(typeof wellFormed.err.line === 'number' ? { line: wellFormed.err.line } : {}),
-          ...(typeof wellFormed.err.col === 'number' ? { column: wellFormed.err.col } : {}),
-        });
-        continue;
-      }
-      parsed.push(document);
+      results.set(document.key, { valid: true, errors: [], warnings: [], schemaValidated: false });
     }
 
-    const strictlyParsed = await this.applyStrictParse(parsed, results);
+    // Tier 1: a real parse. Fatal, and it short-circuits the rest.
+    const strictlyParsed = await this.applyStrictParse(documents, results);
     for (const document of strictlyParsed) {
       const result = results.get(document.key) as ValidationResult;
 
@@ -304,10 +283,9 @@ export class QtiValidator {
   }
 
   /**
-   * The libxml2 half of tier 1, over the documents `fast-xml-parser` accepted, in one
-   * call. Returns the documents that are well-formed. When the processor itself fails,
-   * every document keeps the `fast-xml-parser` verdict and carries a warning saying the
-   * strict parse did not run.
+   * Tier 1 over every document, in one libxml2 call. Returns the documents that are
+   * well-formed. When the processor itself fails, every document carries a warning saying
+   * the strict parse did not run, and xmldom's fatal errors decide instead.
    */
   private async applyStrictParse(
     documents: Array<{ key: string; xml: string }>,
@@ -334,7 +312,14 @@ export class QtiValidator {
           message: `Strict XML well-formedness check could not run: ${message.split('\n')[0] ?? message}`,
         });
       }
-      return documents;
+      return documents.filter((document) => {
+        const fatal = xmldomFatalError(document.xml);
+        if (fatal === undefined) return true;
+        const result = results.get(document.key) as ValidationResult;
+        result.valid = false;
+        result.errors.push({ message: `XML is not well-formed: ${fatal}`, level: 'fatal' });
+        return false;
+      });
     }
 
     const indexByName = new Map(nameByIndex.map((name, index) => [name, index]));
@@ -640,4 +625,15 @@ export async function validateQtiBatch(
 ): Promise<Map<string, ValidationResult>> {
   const validator = new QtiValidator(options);
   return validator.validateBatch(files);
+}
+
+/** xmldom's fatal parse error for `xml`, without its location suffix; undefined when it parses. */
+function xmldomFatalError(xml: string): string | undefined {
+  try {
+    new DOMParser({ onError: () => {} }).parseFromString(xml, 'text/xml');
+    return undefined;
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    return message.split('\n')[0]?.trim() || 'XML parse error';
+  }
 }

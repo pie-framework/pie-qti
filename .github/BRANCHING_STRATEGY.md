@@ -129,8 +129,6 @@ dist-tag.
 1. Cut the version commit on an up-to-date `develop`. The temporary changeset gives every
    publishable package a patch, so the whole fixed group moves together; `bun run version` consumes
    it with the pending changesets, bumps the manifests and assembles the `CHANGELOG.md` files.
-   `verify:publish` rebuilds `tools/cli/oclif.manifest.json` with the new version, so it runs
-   before the commit.
 
    ```bash
    git checkout develop

@@ -3,7 +3,7 @@
  * All commands extend this to get config file support
  */
 
-import { Command, Flags } from '@oclif/core';
+import { Command, Flags } from './cli/command.js';
 import { TransformEngine } from '@pie-qti/transform-core';
 import {
 	loadFromEnv,

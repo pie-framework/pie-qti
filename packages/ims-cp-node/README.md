@@ -160,8 +160,7 @@ This package includes protection against ZIP path traversal attacks:
 
 ## Dependencies
 
-- **unzipper** - Secure ZIP extraction for Node.js
-- **@pie-qti/ims-cp-core** - Universal manifest parsing utilities
+- **@pie-qti/ims-cp-core** - Universal manifest parsing and ZIP reading
 
 ## License
 

@@ -52,10 +52,10 @@ the host origin should still be delivered through a suitably sandboxed, cross-or
   inline/external Section-depth limit.
 - ZIP loaders enforce compressed/decompressed totals, entry count, and compression ratio; upload
   interactions have a default selected-file cap with an explicit host override. Raw archive bytes
-  are capped before constructing JSZip, unzipper, or AdmZip parsers. Those libraries still parse
-  the central directory before the post-parse entry-count check, so the compressed-byte cap is the
-  only pre-parse resource bound. JSZip also collapses duplicate entry names in its object model,
-  meaning the browser count covers retained unique names rather than every raw directory record.
+  are capped before the central directory is read, and the central directory is read before the
+  entry-count check, so the compressed-byte cap is the only pre-parse resource bound. Entries
+  inflate one at a time and never past their advertised size, so a lying header cannot exceed the
+  checked totals.
   Hosts ingesting hostile archives should lower `maxCompressedSize` and isolate parsing when a
   strict CPU/memory boundary is required.
 - Inline CSS resource functions and non-literal positioning, external SVG paint/filter URLs and

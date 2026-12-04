@@ -122,7 +122,6 @@ const isAllowedPackedFile = (filePath, pkg) => {
 	if (filePath.startsWith("dist/")) return true;
 	if (getDeclaredBinFiles(pkg).has(filePath)) return true;
 	if (isMetadataFile(filePath)) return true;
-	if (filePath === "oclif.manifest.json" && pkg.oclif) return true;
 	if (/\.(?:css|json|svg|png|jpg|jpeg|gif|webp|woff2?|ttf|otf|eot)$/.test(filePath)) {
 		return true;
 	}

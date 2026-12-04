@@ -1,5 +1,5 @@
 #!/usr/bin/env node
 
-import { execute } from '@oclif/core';
+import { run } from '../dist/index.js';
 
-await execute({ development: false, dir: import.meta.url });
+process.exitCode = await run();

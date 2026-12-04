@@ -5,7 +5,7 @@
  * transforms are delegated to @pie-qti/to-pie's package transformer.
  */
 
-import { Args, Command, Flags } from '@oclif/core';
+import { Args, Command, Flags } from '../cli/command.js';
 import { extractZipToDirSafe } from '@pie-qti/ims-cp-node';
 import {
   transformQtiPackagePathToPie,
@@ -483,8 +483,8 @@ export default class BatchTransform extends Command {
     'Batch transform QTI packages (directories/ZIPs) to package-native PIE artifacts.';
 
   static override examples = [
-    '<%= config.bin %> <%= command.id %> ./some-package.zip -o ./out',
-    '<%= config.bin %> <%= command.id %> ./dir-a ./dir-b -o ./out --no-cleanupTemp',
+    './some-package.zip -o ./out',
+    './dir-a ./dir-b -o ./out --no-cleanupTemp',
   ];
 
   static override flags = {
@@ -548,6 +548,3 @@ export default class BatchTransform extends Command {
     }
   }
 }
-
-// Note: This file is an Oclif command module. Keep it free of top-level side effects so
-// the CLI can discover commands by scanning `dist/commands` generically.

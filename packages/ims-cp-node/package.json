@@ -17,12 +17,10 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@pie-qti/ims-cp-core": "workspace:*",
-    "unzipper": "^0.12.5"
+    "@pie-qti/ims-cp-core": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
-    "@types/unzipper": "^0.10.11",
     "typescript": "^6.0.3"
   },
   "engines": {

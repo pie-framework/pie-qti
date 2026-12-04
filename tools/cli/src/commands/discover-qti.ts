@@ -90,15 +90,15 @@ export async function discoverQtiPackage(
   }
 }
 
-import { Args, Command, Flags } from '@oclif/core';
+import { Args, Command, Flags } from '../cli/command.js';
 
 export default class DiscoverQti extends Command {
   static override description = 'Discover and print the structure of a QTI content package (directory or ZIP)';
 
   static override examples = [
-    '<%= config.bin %> <%= command.id %> ./some-qti-package-dir',
-    '<%= config.bin %> <%= command.id %> ./some-package.zip --pretty',
-    '<%= config.bin %> <%= command.id %> ./some-package.zip --output discovery.json',
+    './some-qti-package-dir',
+    './some-package.zip --pretty',
+    './some-package.zip --output discovery.json',
   ];
 
   static override flags = {
@@ -142,9 +142,6 @@ export default class DiscoverQti extends Command {
     }
   }
 }
-// Note: This file is an Oclif command module. Keep it free of top-level side effects so
-// the CLI can discover commands by scanning `dist/commands` generically.
-
 /**
  * Explore package directory structure
  */
@@ -585,6 +582,3 @@ export function displayDiscoveryResults(result: DiscoveryResult): void {
 
   console.log('='.repeat(80));
 }
-
-// Note: This file is an Oclif command module. Keep it free of top-level side effects so
-// the CLI can discover commands by scanning `dist/commands` generically.

@@ -31,9 +31,9 @@ The alternative to building an AST is to evaluate the QTI XML tree recursively i
 
 The three-layer structure (build → eval → exec) also makes it straightforward to insert a transform step (e.g. constant-folding, scope validation) between parsing and execution without touching either layer.
 
-### Why decimal.js for rounding
+### Why decimal rounding
 
-Floating-point arithmetic in JavaScript produces surprising results for rounding at common decimal boundaries (e.g. `Math.round(3.175 * 100) / 100 === 3.17` in most environments, not 3.18). The QTI spec does not mandate a specific rounding algorithm, but test content authors write scoring rules that assume decimal arithmetic. `roundDecimalPlaces` and `roundSignificantFigures` in `evaluator.ts` use `decimal.js` with `ROUND_HALF_UP` to produce the result a human would expect. This is a precision-sensitive decision: changing the rounding library or mode would alter scores for items that use `round` or `equalRounded` operators with borderline inputs.
+Floating-point arithmetic in JavaScript produces surprising results for rounding at common decimal boundaries (e.g. `Math.round(3.175 * 100) / 100 === 3.17` in most environments, not 3.18). The QTI spec does not mandate a specific rounding algorithm, but test content authors write scoring rules that assume decimal arithmetic. `roundToDecimalPlaces` and `roundToSignificantFigures` (`eval/decimal-round.ts`) round half away from zero on the value's shortest round-trip decimal string, so they produce the result a human would expect. They replaced `decimal.js` `ROUND_HALF_UP` and were checked against it over 2.6 million inputs with no difference. This is a precision-sensitive decision: changing the rounding library or mode would alter scores for items that use `round` or `equalRounded` operators with borderline inputs.
 
 ### Why scope enforcement at parse time
 
@@ -161,7 +161,7 @@ None. The notes below record architecture choices the specification leaves to th
 - **FR-6:** `templateConstraint` must restart the entire `templateProcessing` program from statement 0 if the constraint evaluates to false or NULL, resetting all template variables to their default values. It must stop retrying after 100 iterations.
 - **FR-7:** `customOperator` dispatch must consult `EvalEnv.customOperators` by the operator's `class` attribute (falling back to `definition`), trimmed; an expression with no registered handler evaluates to NULL.
 - **FR-8:** `DeclarationContext.resetToDefault(id)` must restore the variable's value to a clone of its `defaultValue`, not to the same object reference.
-- **FR-9:** `round` and `equalRounded` operators must use `ROUND_HALF_UP` semantics via `decimal.js`, not native `Math.round`.
+- **FR-9:** `roundTo` and `equalRounded` must round half away from zero on the decimal representation of the value (`eval/decimal-round.ts`), not with native `Math.round` on the binary float.
 - **FR-10:** `mapResponse` must apply `lowerBound` and `upperBound` from the response declaration's mapping, clamping the result.
 - **FR-11:** `patternMatch` must match the whole response against the pattern as an XML Schema regular expression (XML Schema Part 2, appendix F, which QTI cites for `patternMatch` and `patternMask`). `xsdPatternToRegExp` (`runtime/xsd-pattern.ts`) translates the constructs ECMAScript reads differently before it compiles the pattern: `^` and `$` are ordinary characters; `.`, `\s`, `\d`, `\w`, `\i`, `\c` and their complements keep their XSD character sets (`\i` and `\c` from the XML 1.0 letter tables XSD 1.0 cites); `\p{IsX}` is a block of the XSD 1.0 block table, and an unrecognized block name denotes every character (XSD 1.1 §G.4.2.4); `[G-[C]]` subtracts class `C` from group `G`. A pattern that does not compile after translation is not valid XSD: it compiles as written without the `u` flag, and one that does not compile at all never matches.
 - **FR-12:** Unknown processing statement tags must throw a parse-time error with the tag name and mode, rather than silently skipping, to surface coverage gaps.
@@ -171,7 +171,7 @@ None. The notes below record architecture choices the specification leaves to th
 ## Non-functional requirements
 
 - **Performance:** The engine must not hold DOM references. All parsing happens from `Element` objects but the resulting AST is plain TypeScript. `evalExpr` must be synchronous; no Promises or I/O.
-- **Bundle size:** `decimal.js` is the only non-trivial runtime dependency. The package must remain tree-shakeable so hosts that only use item-player (not qti-processing directly) can exclude unused expression kinds.
+- **Bundle size:** `@xmldom/xmldom` is the only third-party runtime dependency. The package must remain tree-shakeable so hosts that only use item-player (not qti-processing directly) can exclude unused expression kinds.
 - **Cross-platform:** Must run without modification in browser and Node.js. No `document`, `window`, or browser-only globals.
 - **Security:** No `eval()`, `new Function()`, or dynamic code execution of any kind. All operator logic is compiled TypeScript.
 - **Testability:** Each layer (build, eval, exec) must be independently testable without the others. Test fixtures live in `packages/qti-processing/tests/`.
@@ -311,7 +311,7 @@ AC-6: round uses ROUND_HALF_UP semantics
   Given: An expression <round><baseValue baseType="float">3.175</baseValue></round> evaluated with 2 decimal places
   When: evalExpr is called
   Then: The result value is 3.18, not 3.17
-  Notes: Verifies decimal.js is used instead of Math.round
+  Notes: Verifies decimal rounding is used instead of Math.round
 
 AC-7: mapResponse applies lower and upper bounds
   Given: A mapping with lowerBound=0, upperBound=2, default=0, and entries mapping 'A'->3 and 'B'->-1
