@@ -3,12 +3,20 @@
  * so a mismatched tag still never reaches the structural or schema tiers.
  */
 
-import { describe, expect, mock, test } from 'bun:test';
+import { afterAll, beforeAll, describe, expect, mock, test } from 'bun:test';
+
+// bun keeps a module mock for the rest of the process, across test files, so the mock
+// delegates to the real processor and fails only while this file's tests run.
+const xmllint = await import('xmllint-wasm');
+const { memoryPages, validateXML } = xmllint;
+let wasmUnavailable = false;
 
 mock.module('xmllint-wasm', () => ({
-  memoryPages: { MiB: 16, GiB: 16384 },
-  validateXML: async () => {
-    throw new Error('wasm unavailable');
+  ...xmllint,
+  memoryPages,
+  validateXML: async (...args: Parameters<typeof validateXML>) => {
+    if (wasmUnavailable) throw new Error('wasm unavailable');
+    return validateXML(...args);
   },
 }));
 
@@ -20,6 +28,13 @@ ${body}
 </assessmentItem>`;
 
 describe('well-formedness without the libxml2 processor', () => {
+  beforeAll(() => {
+    wasmUnavailable = true;
+  });
+  afterAll(() => {
+    wasmUnavailable = false;
+  });
+
   test('rejects a mismatched tag', async () => {
     const result = await validateQti(item('<itemBody><p>dangling</itemBody>'), { xsd: false });
 
