@@ -79,7 +79,7 @@
 
 		try {
 			const formData = new FormData();
-			formData.append('files', file);
+			formData.append('file', file);
 
 			const response = await fetch('/api/upload-qti', {
 				method: 'POST',
