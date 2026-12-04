@@ -8,7 +8,6 @@
 import type { PieItem } from '@pie-qti/transform-types';
 import type { HTMLElement } from 'node-html-parser';
 import { parse } from 'node-html-parser';
-import { v4 as uuid } from 'uuid';
 import { extractPromptForInteraction } from '../utils/prompt-extraction.js';
 import { createMissingElementError, createMissingInteractionError } from '../utils/qti-errors.js';
 import {
@@ -100,7 +99,7 @@ export function transformMatchListInteraction(
   // Extract match sets
   const { prompts, answers } = extractMatchSets(matchInteraction, correctAnswers);
 
-  const modelId = uuid();
+  const modelId = crypto.randomUUID();
   // The match-list element has no partialScoring field, so only the item weight
   // is carried across.
   const scoring = deriveItemScoring(document);

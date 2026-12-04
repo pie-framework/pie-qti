@@ -70,7 +70,5 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      # GHSA-vfj7-8cjw-p6xm (braces) has no fixed release and is reached only through oclif,
-      # which packages the CLI. Drop the ignore once braces ships a fix.
       - name: Audit
-        run: bun audit --audit-level=high --ignore GHSA-vfj7-8cjw-p6xm
+        run: bun audit --audit-level=high

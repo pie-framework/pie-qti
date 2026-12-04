@@ -59,7 +59,7 @@ A release is a version commit on `develop`, promoted to `master` by a squash-mer
 bun ./scripts/create-temporary-release-changeset.mjs
 bun run version
 bun run restore:workspace-ranges
-bun run verify:publish   # also rebuilds tools/cli/oclif.manifest.json at the new version
+bun run verify:publish
 git add -A
 git commit -m "chore(release): version packages (beta)"
 ```

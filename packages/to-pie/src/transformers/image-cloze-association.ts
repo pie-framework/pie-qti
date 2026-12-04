@@ -8,7 +8,6 @@
 import type { PieItem } from '@pie-qti/transform-types';
 import type { HTMLElement } from 'node-html-parser';
 import { parse } from 'node-html-parser';
-import { v4 as uuid } from 'uuid';
 import { findRequiredImage } from '../utils/image-extraction.js';
 import { getImageDimensions, resolveImagePath } from '../utils/image-utils.js';
 import { extractPromptForInteraction } from '../utils/prompt-extraction.js';
@@ -122,7 +121,7 @@ export function transformImageClozeAssociationInteraction(
   // Build validation structure
   const validation = buildValidation(responseContainers, gapImageMap, correctAnswerMap);
 
-  const modelId = uuid();
+  const modelId = crypto.randomUUID();
   const scoring = deriveItemScoring(document);
 
   const pieItem: PieItem = {

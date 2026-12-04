@@ -20,7 +20,7 @@ import {
   type SkillLevel,
   type TransformOutput,
 } from '@pie-qti/transform-types';
-import { XMLParser } from 'fast-xml-parser';
+import { DOMParser } from '@xmldom/xmldom';
 
 export interface PieResourceLom {
   baseId?: string;
@@ -29,24 +29,17 @@ export interface PieResourceLom {
   skillLevels?: SkillLevel[];
 }
 
-type XmlNode = Record<string, unknown>;
-
-const parser = new XMLParser({
-  ignoreAttributes: false,
-  attributeNamePrefix: '@_',
-  removeNSPrefix: true,
-  parseTagValue: false,
-  parseAttributeValue: false,
-  trimValues: false,
-  isArray: (_name, _path, _isLeaf, isAttribute) => !isAttribute,
-});
 
 /** PIE LOM by resource identifier; resources without any are absent. Unparseable XML reads as none. */
 export function readPieResourceLom(manifestXml: string): Map<string, PieResourceLom> {
   const byResource = new Map<string, PieResourceLom>();
-  let document: XmlNode;
+  let document: Document;
   try {
-    document = parser.parse(manifestXml) as XmlNode;
+    // onError silences xmldom's console reports; a fatal error still throws.
+    document = new DOMParser({ onError: () => {} }).parseFromString(
+      manifestXml,
+      'text/xml'
+    ) as unknown as Document;
   } catch {
     return byResource;
   }
@@ -54,8 +47,8 @@ export function readPieResourceLom(manifestXml: string): Map<string, PieResource
     .flatMap((manifest) => children(manifest, 'resources'))
     .flatMap((resources) => children(resources, 'resource'));
   for (const resource of resources) {
-    const identifier = resource['@_identifier'];
-    if (typeof identifier !== 'string') continue;
+    const identifier = resource.getAttribute('identifier');
+    if (identifier === null) continue;
     const metadata = children(resource, 'metadata');
     const loms = metadata.flatMap((node) => children(node, 'lom'));
     const lom = { ...readLom(loms), ...readAlignments(metadata, loms) };
@@ -90,7 +83,7 @@ export function applyPieResourceLom(output: TransformOutput, lom: PieResourceLom
   }
 }
 
-function readLom(loms: XmlNode[]): PieResourceLom {
+function readLom(loms: Element[]): PieResourceLom {
   const result: PieResourceLom = {};
   for (const identifier of loms
     .flatMap((lom) => children(lom, 'general'))
@@ -139,14 +132,14 @@ interface LomClassification {
  * says none applies.
  */
 function readAlignments(
-  metadata: XmlNode[],
-  loms: XmlNode[]
+  metadata: Element[],
+  loms: Element[]
 ): Pick<PieResourceLom, 'curriculumStandards' | 'skillLevels'> {
   const standards: CurriculumStandard[] = [];
   for (const csm of metadata
     .flatMap((node) => children(node, 'curriculumStandardsMetadataSet'))
     .flatMap((set) => children(set, 'curriculumStandardsMetadata'))) {
-    const providerId = trimmed(csm['@_providerId']);
+    const providerId = trimmed(csm.getAttribute('providerId'));
     for (const labelled of children(csm, 'setOfGUIDs').flatMap((set) => children(set, 'labelledGUID'))) {
       const guid = trimmed(text(children(labelled, 'GUID')[0]));
       if (!guid) continue;
@@ -185,14 +178,14 @@ function readAlignments(
     }
     if (purpose !== undefined) continue;
     const members = decodeJson(description);
-    if (!members.ok || !isNode(members.value)) continue;
+    if (!members.ok || !isRecord(members.value)) continue;
     const { primary, provenance, derivedFrom, rationale } = members.value;
     if (source === PIE_LOM_CURRICULUM_STANDARD_SOURCE) {
       const entry = standard(taxa[0], taxa[1]);
       if (!entry) continue;
       if (typeof primary === 'boolean') entry.primary = primary;
       if (typeof provenance === 'string') entry.provenance = provenance as CurriculumStandard['provenance'];
-      if (isNode(derivedFrom) && typeof derivedFrom.guid === 'string') {
+      if (isRecord(derivedFrom) && typeof derivedFrom.guid === 'string') {
         const { providerId } = derivedFrom;
         entry.derivedFrom = { ...(typeof providerId === 'string' ? { providerId } : {}), guid: derivedFrom.guid };
       }
@@ -209,7 +202,7 @@ function readAlignments(
   };
 }
 
-function readClassification(classification: XmlNode): LomClassification {
+function readClassification(classification: Element): LomClassification {
   const purpose = children(classification, 'purpose')[0];
   const taxonPath = [...children(classification, 'taxonPath'), ...children(classification, 'taxonpath')][0];
   return {
@@ -239,25 +232,25 @@ function decodeJson(raw: string | undefined): { ok: true; value: unknown } | { o
 }
 
 /** The first `string` (or LOM 1.2 `langstring`) of a LangString element. */
-function langStringText(node: unknown): string | undefined {
-  if (!isNode(node)) return undefined;
+function langStringText(node: Element | undefined): string | undefined {
+  if (!node) return undefined;
   return text([...children(node, 'string'), ...children(node, 'langstring')][0]);
 }
 
-function text(node: unknown): string | undefined {
-  if (typeof node === 'string') return node;
-  if (isNode(node) && typeof node['#text'] === 'string') return node['#text'];
-  if (isNode(node)) return '';
-  return undefined;
+function text(node: Element | undefined): string | undefined {
+  return node ? (node.textContent ?? '') : undefined;
 }
 
-function children(node: unknown, name: string): XmlNode[] {
-  if (!isNode(node)) return [];
-  const value = node[name];
-  if (!Array.isArray(value)) return [];
-  return value.map((child) => (isNode(child) ? child : { '#text': child }));
+/** Child elements by local name, so any namespace prefix matches. */
+function children(node: Node | undefined, name: string): Element[] {
+  if (!node) return [];
+  const result: Element[] = [];
+  for (let child = node.firstChild; child; child = child.nextSibling) {
+    if (child.nodeType === 1 && (child as Element).localName === name) result.push(child as Element);
+  }
+  return result;
 }
 
-function isNode(value: unknown): value is XmlNode {
+function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }

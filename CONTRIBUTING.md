@@ -6,7 +6,7 @@ Thank you for your interest in contributing to the PIE-QTI project! This documen
 
 ### Prerequisites
 
-- **Bun** ≥1.3.11 (package manager and runtime)
+- **Bun** ≥1.4.5 (package manager and runtime)
 - **Node.js** ≥20.19.0 (for compatibility)
 - **Git** for version control
 

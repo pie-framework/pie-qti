@@ -1,5 +1,5 @@
-import Decimal from 'decimal.js';
 import type { ExpressionNode } from '../ast/types.js';
+import { roundToDecimalPlaces, roundToSignificantFigures } from './decimal-round.js';
 import type { DeclarationContext } from '../runtime/context.js';
 import { normalizeResponse, type StringComparisonOptions } from '../runtime/normalize.js';
 import { isPatternSubjectWithinCap, xsdPatternToRegExp } from '../runtime/xsd-pattern.js';
@@ -330,15 +330,13 @@ export function evalExpr(env: EvalEnv, expr: ExpressionNode): QtiValue {
 	const roundDecimalPlaces = (x: number, places: number): number => {
 		if (!Number.isFinite(x) || !Number.isFinite(places)) return NaN;
 		const p = Math.max(0, Math.floor(places));
-		// Use decimal.js to avoid common binary floating-point rounding surprises (e.g. 3.175).
-		return new Decimal(String(x)).toDecimalPlaces(p, Decimal.ROUND_HALF_UP).toNumber();
+		return roundToDecimalPlaces(x, p);
 	};
 
 	const roundSignificantFigures = (x: number, figures: number): number => {
 		if (!Number.isFinite(x) || !Number.isFinite(figures)) return NaN;
 		const f = Math.max(1, Math.floor(figures));
-		// Use decimal.js to avoid binary floating-point rounding surprises.
-		return new Decimal(String(x)).toSignificantDigits(f, Decimal.ROUND_HALF_UP).toNumber();
+		return roundToSignificantFigures(x, f);
 	};
 
 	// match, member, contains, delete and equal compare `string` values as "the same value" (QTI 3.0
@@ -1583,16 +1581,11 @@ export function evalExpr(env: EvalEnv, expr: ExpressionNode): QtiValue {
 			const figures = Math.floor(toNumber(evalExpr(env, expr.figures)));
 			if (!Number.isFinite(value) || !Number.isFinite(figures) || figures < 0) return qtiNull();
 
-			try {
-				const d = new Decimal(value);
-				const rounded =
-					expr.roundingMode === 'significantFigures'
-						? d.toSignificantDigits(figures, Decimal.ROUND_HALF_UP)
-						: d.toDecimalPlaces(figures, Decimal.ROUND_HALF_UP);
-				return qtiValue('float', 'single', Number(rounded.toString()));
-			} catch {
-				return qtiNull();
-			}
+			const rounded =
+				expr.roundingMode === 'significantFigures'
+					? roundToSignificantFigures(value, figures)
+					: roundToDecimalPlaces(value, figures);
+			return Number.isNaN(rounded) ? qtiNull() : qtiValue('float', 'single', rounded);
 		}
 		default: {
 			// If we missed a node kind, fail loudly.

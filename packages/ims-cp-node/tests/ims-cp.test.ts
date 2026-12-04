@@ -6,7 +6,6 @@ import path from 'node:path';
 import { deflateRawSync } from 'node:zlib';
 import {
 	extractZipToDirSafe,
-	extractZipToDirStream,
 	loadResolvedManifest,
 	openContentPackage,
 } from '../src/index.js';
@@ -287,20 +286,6 @@ describe('ims-cp-node', () => {
 			await expect(
 				extractZipToDirSafe(zipPath, path.join(root, 'out'), { maxCompressedSize: 16 }),
 			).rejects.toThrow('maximum compressed size');
-		} finally {
-			await rm(root, { recursive: true, force: true });
-		}
-	});
-
-	test('extractZipToDirStream uses the same bounded safe extraction path', async () => {
-		const root = await mkdtemp(path.join(tmpdir(), 'ims-cp-limits-'));
-		const zipPath = path.join(root, 'package.zip');
-		await writeFile(zipPath, createZip({ 'one.txt': '12345', 'two.txt': '67890' }));
-
-		try {
-			await expect(
-				extractZipToDirStream(zipPath, path.join(root, 'out'), { maxEntries: 1 }),
-			).rejects.toThrow('maximum entry count');
 		} finally {
 			await rm(root, { recursive: true, force: true });
 		}

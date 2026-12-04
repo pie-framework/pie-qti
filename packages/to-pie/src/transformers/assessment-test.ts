@@ -8,7 +8,6 @@
 import type { TransformWarning } from '@pie-qti/transform-types';
 import type { HTMLElement } from 'node-html-parser';
 import { parse } from 'node-html-parser';
-import { v4 as uuid } from 'uuid';
 import { createMissingElementError } from '../utils/qti-errors.js';
 import { detectQtiVersion } from '../utils/qti-version.js';
 
@@ -304,7 +303,7 @@ export function transformAssessmentTest(
   }
 
   const assessment: PieAssessment = {
-    id: uuid(),
+    id: crypto.randomUUID(),
     title,
     identifier,
     qtiVersion,
@@ -372,7 +371,7 @@ function transformSection(
   const preConditionXml = extractPreCondition(section);
 
   const result: AssessmentSection = {
-    id: uuid(),
+    id: crypto.randomUUID(),
     identifier,
     title,
     visible,

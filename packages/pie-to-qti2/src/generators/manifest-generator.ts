@@ -6,7 +6,6 @@
  */
 
 import { escapeXmlAttribute } from '@pie-qti/qti-common/accessibility';
-import { v4 as uuid } from 'uuid';
 import type {
   AssessmentResource,
   ImsManifest,
@@ -44,7 +43,7 @@ export function generateManifest(input: ManifestInput): string {
  */
 export function buildManifest(input: ManifestInput): ImsManifest {
   const options = input.options || {};
-  const packageId = options.packageId || `pkg-${uuid()}`;
+  const packageId = options.packageId || `pkg-${crypto.randomUUID()}`;
   const qtiVersion = options.qtiVersion ?? '2.2';
   const types = RESOURCE_TYPES[qtiVersion];
 

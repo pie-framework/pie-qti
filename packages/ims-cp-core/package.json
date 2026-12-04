@@ -37,10 +37,15 @@
     "./archive-limits": {
       "types": "./dist/archive/limits.d.ts",
       "import": "./dist/archive/limits.js"
+    },
+    "./archive-zip": {
+      "types": "./dist/archive/zip.d.ts",
+      "import": "./dist/archive/zip.js"
     }
   },
   "dependencies": {
     "@pie-qti/logger": "workspace:*",
+    "fflate": "0.8.3",
     "node-html-parser": "^9.0.10"
   },
   "devDependencies": {

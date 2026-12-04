@@ -1,160 +1,84 @@
 /**
- * API endpoint for uploading QTI ZIP files
- * Extracts ZIP, parses imsmanifest.xml, and returns assessment/item data
+ * API endpoint for uploading QTI ZIP files: extracts the package under the shared
+ * archive limits, resolves its manifest, and returns the main QTI resource.
  */
 
 export const prerender = false;
 
-import { error, json } from '@sveltejs/kit';
-import { Readable } from 'stream';
-import unzipper from 'unzipper';
-import { parseString } from 'xml2js';
+import { MemoryStorageBackend, openPackage } from '@pie-qti/ims-cp-browser';
+import { error, isHttpError, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 
-interface ManifestResource {
-	$: {
-		identifier: string;
-		type: string;
-		href: string;
-	};
-}
-
-interface ManifestItem {
-	$: {
-		identifier: string;
-		title?: string;
-	};
-	metadata?: any[];
-	file?: { $: { href: string } }[];
-}
+/** Tighter than the library defaults: the demo only handles small sample packages. */
+const UPLOAD_LIMITS = {
+	maxCompressedSize: 20 * 1024 * 1024,
+	maxTotalUncompressedSize: 50 * 1024 * 1024,
+	maxFileSize: 10 * 1024 * 1024,
+	maxEntries: 500,
+	maxFiles: 500,
+	maxCompressionRatio: 100,
+};
 
 interface QtiPackageData {
 	type: 'assessment' | 'item';
 	identifier: string;
-	title?: string;
-	files: Record<string, string>; // filename -> content
-	mainFile: string; // path to main XML file
-	resources: ManifestResource[];
+	/** Text files only, by package-relative path. */
+	files: Record<string, string>;
+	mainFile: string;
+	resources: { identifier: string; type: string; href?: string }[];
 }
 
 export const POST: RequestHandler = async ({ request }) => {
 	try {
-		const formData = await request.formData();
-		const file = formData.get('file') as File;
-
-		if (!file) {
+		const file = (await request.formData()).get('file');
+		if (!(file instanceof File)) {
 			throw error(400, 'No file provided');
 		}
-
-		// Verify it's a ZIP file
 		if (!file.name.endsWith('.zip')) {
 			throw error(400, 'File must be a ZIP file');
 		}
-
-		// Convert File to Buffer
-		const arrayBuffer = await file.arrayBuffer();
-		const buffer = Buffer.from(arrayBuffer);
-
-		// Extract ZIP contents
-		const files: Record<string, string> = {};
-		const stream = Readable.from(buffer);
-		const directory = await unzipper.Open.buffer(buffer);
-
-		// Extract all files
-		for (const file of directory.files) {
-			if (file.type === 'File') {
-				const content = await file.buffer();
-				files[file.path] = content.toString('utf-8');
-			}
+		if (file.size > UPLOAD_LIMITS.maxCompressedSize) {
+			throw error(413, `File exceeds ${UPLOAD_LIMITS.maxCompressedSize} bytes`);
 		}
 
-		// Parse imsmanifest.xml
-		let manifest: any = null;
-		let manifestPath = 'imsmanifest.xml';
-
-		if (files[manifestPath]) {
-			manifest = await parseXml(files[manifestPath]);
-		} else {
-			// Try to find manifest in subdirectories
-			const manifestFile = Object.keys(files).find((path) => path.endsWith('imsmanifest.xml'));
-			if (manifestFile) {
-				manifestPath = manifestFile;
-				manifest = await parseXml(files[manifestFile]);
-			}
+		let pkg: Awaited<ReturnType<typeof openPackage>>;
+		try {
+			pkg = await openPackage(file, { ...UPLOAD_LIMITS, storage: new MemoryStorageBackend() });
+		} catch (err) {
+			throw error(400, err instanceof Error ? err.message : 'Not a readable content package');
 		}
 
-		if (!manifest) {
-			throw error(400, 'No imsmanifest.xml found in ZIP file');
-		}
-
-		// Extract QTI resources from manifest
-		const resources = manifest.manifest?.resources?.[0]?.resource || [];
-		const qtiResources = resources.filter(
-			(r: any) =>
-				r.$?.type?.includes('imsqti_test_xmlv2p2') || r.$?.type?.includes('imsqti_item_xmlv2p2'),
-		);
-
-		if (qtiResources.length === 0) {
+		const { manifest } = pkg;
+		const main = manifest.tests[0] ?? manifest.items[0];
+		if (!main?.hrefResolved) {
 			throw error(400, 'No QTI resources found in manifest');
 		}
-
-		// For now, return the first QTI resource
-		const mainResource = qtiResources[0];
-		const isAssessment = mainResource.$?.type?.includes('test');
-		const mainFilePath = mainResource.$.href;
-
-		// Resolve file path (might be relative to manifest location)
-		const basePath = manifestPath.substring(0, manifestPath.lastIndexOf('/') + 1);
-		const resolvedPath = basePath + mainFilePath;
-
-		if (!files[resolvedPath] && !files[mainFilePath]) {
-			throw error(400, `Main QTI file not found: ${mainFilePath}`);
+		const mainXml = pkg.readText(main.hrefResolved);
+		if (mainXml === null) {
+			throw error(400, `Main QTI file not found: ${main.hrefResolved}`);
 		}
 
-		const mainFileContent = files[resolvedPath] || files[mainFilePath];
+		const files: Record<string, string> = {};
+		for (const entry of pkg.files.values()) {
+			if (entry.type === 'text') files[entry.path] = entry.content as string;
+		}
 
-		const packageData: QtiPackageData = {
-			type: isAssessment ? 'assessment' : 'item',
-			identifier: mainResource.$.identifier,
-			title: mainResource.$?.title,
+		const data: QtiPackageData = {
+			type: manifest.tests.includes(main) ? 'assessment' : 'item',
+			identifier: main.identifier,
 			files,
-			mainFile: resolvedPath || mainFilePath,
-			resources: resources.map((r: any) => ({
-				$: {
-					identifier: r.$.identifier,
-					type: r.$.type,
-					href: r.$.href,
-				},
+			mainFile: main.hrefResolved,
+			resources: [...manifest.resources.values()].map(({ identifier, type, hrefResolved }) => ({
+				identifier,
+				type,
+				href: hrefResolved,
 			})),
 		};
 
-		return json({
-			success: true,
-			data: packageData,
-			mainXml: mainFileContent,
-		});
+		return json({ success: true, data, mainXml });
 	} catch (err) {
+		if (isHttpError(err)) throw err;
 		console.error('Error processing QTI ZIP:', err);
-
-		if (err instanceof Error) {
-			throw error(500, err.message);
-		}
-
 		throw error(500, 'Failed to process QTI ZIP file');
 	}
 };
-
-/**
- * Parse XML string to JavaScript object
- */
-function parseXml(xmlString: string): Promise<any> {
-	return new Promise((resolve, reject) => {
-		parseString(xmlString, (err, result) => {
-			if (err) {
-				reject(err);
-			} else {
-				resolve(result);
-			}
-		});
-	});
-}

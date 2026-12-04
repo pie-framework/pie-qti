@@ -8,7 +8,6 @@
 import type { PieItem } from '@pie-qti/transform-types';
 import type { HTMLElement } from 'node-html-parser';
 import { parse } from 'node-html-parser';
-import { v4 as uuid } from 'uuid';
 import { resolveNodeWindow, serializeNodesWithReplacements } from '../utils/markup-extraction.js';
 import { promptContent } from '../utils/prompt-extraction.js';
 import { createMissingElementError, createMissingInteractionError } from '../utils/qti-errors.js';
@@ -104,7 +103,7 @@ export function transformExplicitConstructedResponseInteractions(
   // Extract max lengths for each text entry (if specified)
   const maxLengthPerChoice = extractMaxLengths(textEntryInteractions);
 
-  const modelId = uuid();
+  const modelId = crypto.randomUUID();
   const scoring = deriveItemScoring(document);
 
   const pieItem: PieItem = {

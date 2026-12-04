@@ -9,14 +9,12 @@
  * This is meant as a shared layer for server-side tools (CLI).
  */
 
-import { createWriteStream, existsSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { exceedsCompressionRatio, hasUnsafeEncodedPathToken, isPackageRelativeHref, resolveArchiveLimit } from '@pie-qti/ims-cp-core';
-import { lstat, mkdir, mkdtemp, readdir, readFile, realpath, rm, stat } from 'node:fs/promises';
+import { lstat, mkdir, mkdtemp, readdir, readFile, realpath, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { Transform } from 'node:stream';
-import { pipeline } from 'node:stream/promises';
-import * as unzipper from 'unzipper';
+import { listZipEntries, readZipEntry, type ZipEntryInfo } from '@pie-qti/ims-cp-core/archive-zip';
 import { type ManifestResource, type ParsedManifest, parseManifest } from '@pie-qti/ims-cp-core/manifest-parser';
 import { type LocalizedManifest, buildLocalizedManifest } from '@pie-qti/ims-cp-core/localized-resources';
 
@@ -193,7 +191,7 @@ function resolveArchiveLimits(options: ArchiveExtractionLimits): ResolvedArchive
 }
 
 function assertArchiveMetadata(
-  files: unzipper.File[],
+  files: ZipEntryInfo[],
   limits: ResolvedArchiveLimits,
 ): void {
   if (files.length > limits.maxEntries) {
@@ -202,15 +200,15 @@ function assertArchiveMetadata(
 
   let advertisedTotalSize = 0;
   for (const file of files) {
-    if (file.type === 'Directory') continue;
+    if (file.directory) continue;
 
     const uncompressedSize = file.uncompressedSize;
     const compressedSize = file.compressedSize;
     if (!Number.isSafeInteger(uncompressedSize) || uncompressedSize < 0) {
-      throw new Error(`Zip entry has an invalid uncompressed size: ${file.path}`);
+      throw new Error(`Zip entry has an invalid uncompressed size: ${file.name}`);
     }
     if (!Number.isSafeInteger(compressedSize) || compressedSize < 0) {
-      throw new Error(`Zip entry has an invalid compressed size: ${file.path}`);
+      throw new Error(`Zip entry has an invalid compressed size: ${file.name}`);
     }
 
     advertisedTotalSize += uncompressedSize;
@@ -220,7 +218,7 @@ function assertArchiveMetadata(
       );
     }
     if (exceedsCompressionRatio(uncompressedSize, compressedSize, limits.maxCompressionRatio)) {
-      throw new Error(`File ${file.path} exceeds maximum compression ratio (${limits.maxCompressionRatio})`);
+      throw new Error(`File ${file.name} exceeds maximum compression ratio (${limits.maxCompressionRatio})`);
     }
   }
 }
@@ -240,8 +238,11 @@ export async function extractZipToDirSafe(
     throw new Error(`Package exceeds maximum compressed size (${limits.maxCompressedSize} bytes)`);
   }
 
-  const directory = await unzipper.Open.file(zipPath);
-  assertArchiveMetadata(directory.files, limits);
+  // Read whole: the compressed size is bounded above, and the central directory must be
+  // checked before any entry inflates.
+  const archive = new Uint8Array(await readFile(zipPath));
+  const entries = listZipEntries(archive);
+  assertArchiveMetadata(entries, limits);
   await ensureDir(targetDir);
 
   const targetStat = await lstat(targetDir);
@@ -253,15 +254,15 @@ export async function extractZipToDirSafe(
   let fileCount = 0;
   let totalSize = 0;
 
-  for (const file of directory.files) {
-    const entryPath = normalizeZipEntrySeparators(file.path);
+  for (const file of entries) {
+    const entryPath = normalizeZipEntrySeparators(file.name);
     if (isUnsafeZipEntryPath(entryPath)) continue;
 
     const outPath = path.join(targetDir, entryPath);
     assertPathWithinDir(targetDir, outPath);
     await assertNoSymlinkEscape(realTargetDir, outPath);
 
-    if (file.type === 'Directory') {
+    if (file.directory) {
       await ensureDir(outPath);
       await assertNoSymlinkEscape(realTargetDir, outPath);
       continue;
@@ -270,31 +271,17 @@ export async function extractZipToDirSafe(
     await ensureDir(path.dirname(outPath));
     await assertNoSymlinkEscape(realTargetDir, path.dirname(outPath));
     await assertNoSymlinkEscape(realTargetDir, outPath);
-    let entrySize = 0;
-    const byteLimiter = new Transform({
-      transform(chunk: Buffer, _encoding, callback) {
-        entrySize += chunk.byteLength;
-        if (totalSize + entrySize > limits.maxTotalUncompressedSize) {
-          callback(
-            new Error(
-              `Package exceeds maximum total uncompressed size (${limits.maxTotalUncompressedSize} bytes)`,
-            ),
-          );
-          return;
-        }
-        callback(null, chunk);
-      },
-    });
-
-    try {
-      await pipeline(file.stream(), byteLimiter, createWriteStream(outPath));
-    } catch (error) {
-      await rm(outPath, { force: true });
-      throw error;
+    // An entry never inflates past its advertised size, which the metadata check bounded.
+    const data = readZipEntry(archive, file);
+    if (totalSize + data.byteLength > limits.maxTotalUncompressedSize) {
+      throw new Error(
+        `Package exceeds maximum total uncompressed size (${limits.maxTotalUncompressedSize} bytes)`,
+      );
     }
+    await writeFile(outPath, data);
 
     fileCount += 1;
-    totalSize += entrySize;
+    totalSize += data.byteLength;
   }
 
   return { fileCount, totalSize };
@@ -492,29 +479,6 @@ export async function loadResolvedManifest(packageRoot: string): Promise<Resolve
     passages,
     tests,
   };
-}
-
-/**
- * Utility: quickly extract a zip to a directory (stream-based) when you need progress reporting.
- * Most callers can just use `openContentPackage` which uses unzipper's Open.file().extract().
- */
-export async function extractZipToDir(
-	zipPath: string,
-	targetDir: string,
-	options: ArchiveExtractionLimits = {},
-): Promise<void> {
-	await extractZipToDirSafe(zipPath, targetDir, options);
-}
-
-/**
- * Stream-safe extractor variant retained for API compatibility.
- */
-export async function extractZipToDirStream(
-	zipPath: string,
-	targetDir: string,
-	options: ArchiveExtractionLimits = {},
-): Promise<void> {
-	await extractZipToDirSafe(zipPath, targetDir, options);
 }
 
 /**

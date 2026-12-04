@@ -11,16 +11,15 @@
 	},
 	"files": [
 		"bin/run.js",
-		"dist",
-		"oclif.manifest.json"
+		"dist"
 	],
 	"scripts": {
 		"build": "tsc",
 		"clean": "rm -rf dist",
-		"prepack": "bun run build && oclif manifest"
+		"test": "bun test",
+		"prepack": "bun run build"
 	},
 	"dependencies": {
-		"@oclif/core": "^5.1.15",
 		"@pie-qti/ims-cp-node": "workspace:*",
 		"@pie-qti/logger": "workspace:*",
 		"@pie-qti/to-pie": "workspace:*",
@@ -30,22 +29,10 @@
 	},
 	"devDependencies": {
 		"@types/node": "^26.6.11",
-		"oclif": "^6.0.19",
 		"typescript": "^6.0.3"
 	},
 	"engines": {
-		"node": ">=22.0.0"
-	},
-	"oclif": {
-		"bin": "pie-transform",
-		"dirname": "pie-transform",
-		"commands": "./dist/commands",
-		"topicSeparator": " ",
-		"topics": {
-			"transform": {
-				"description": "Transform QTI items to PIE format and vice versa"
-			}
-		}
+		"node": ">=20.19.0"
 	},
 	"license": "MIT",
 	"repository": {

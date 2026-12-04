@@ -8,7 +8,6 @@
 import type { PieItem } from '@pie-qti/transform-types';
 import type { HTMLElement } from 'node-html-parser';
 import { parse } from 'node-html-parser';
-import { v4 as uuid } from 'uuid';
 import { extractPromptForInteraction } from '../utils/prompt-extraction.js';
 import { createMissingElementError, createMissingInteractionError } from '../utils/qti-errors.js';
 import { deriveItemScoring, readMapping } from '../utils/response-scoring.js';
@@ -105,7 +104,7 @@ export function transformDragInTheBlankInteraction(
   // Extract rationale from modalFeedback
   const rationale = options?.rationale || extractRationale(document);
 
-  const modelId = uuid();
+  const modelId = crypto.randomUUID();
   const scoring = deriveItemScoring(document);
 
   const pieItem: PieItem = {

@@ -140,15 +140,16 @@ Converts package-relative POSIX path to absolute filesystem path.
 
 **Returns:** `string` - Absolute filesystem path
 
-### `extractZipToDir(zipPath, targetDir)`
+### `extractZipToDirSafe(zipPath, targetDir, options?)`
 
-Extracts a ZIP file to a directory with security checks.
+Extracts a ZIP file to a directory under the archive limits and path checks described in Security.
 
 **Parameters:**
 - `zipPath: string` - Path to ZIP file
 - `targetDir: string` - Target extraction directory
+- `options?: ArchiveExtractionLimits` - Overrides for `maxCompressedSize`, `maxTotalUncompressedSize`, `maxEntries` and `maxCompressionRatio`
 
-**Returns:** `Promise<void>`
+**Returns:** `Promise<ExtractZipResult>` - `{ fileCount, totalSize }`
 
 ## Security
 
@@ -160,8 +161,7 @@ This package includes protection against ZIP path traversal attacks:
 
 ## Dependencies
 
-- **unzipper** - Secure ZIP extraction for Node.js
-- **@pie-qti/ims-cp-core** - Universal manifest parsing utilities
+- **@pie-qti/ims-cp-core** - Universal manifest parsing and ZIP reading
 
 ## License
 

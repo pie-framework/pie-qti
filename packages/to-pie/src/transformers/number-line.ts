@@ -1,7 +1,6 @@
 import type { PieItem, PieModel } from '@pie-qti/transform-types';
 import type { HTMLElement } from 'node-html-parser';
 import { parse } from 'node-html-parser';
-import { v4 as uuid } from 'uuid';
 import { extractPromptForInteraction } from '../utils/prompt-extraction.js';
 import { createMissingElementError, createMissingInteractionError } from '../utils/qti-errors.js';
 
@@ -38,7 +37,7 @@ export function transformNumberLineInteraction(
   promptBoundaryStart?: HTMLElement
 ): PieItem {
   const responseIdentifier = slider.getAttribute('responseIdentifier') || 'RESPONSE';
-  const modelId = uuid();
+  const modelId = crypto.randomUUID();
   const model: PieModel & Record<string, unknown> = {
     id: modelId,
     element: '@pie-element/number-line',

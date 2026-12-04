@@ -18,7 +18,7 @@
 
 ## Summary
 
-`@pie-qti/transform-cli` is a Node.js command-line tool that exposes the PIE-QTI transform engine as a set of shell commands. It covers four use cases: transforming a single QTI XML item to PIE JSON (or vice versa), analyzing the composition of a QTI content package, batch-transforming entire directories or ZIP archives, and discovering the detailed structure of an IMS Content Package. The CLI is built on oclif; the `transform` command extends a shared `BaseCommand` for config file loading and plugin registration, while `analyze-qti`, `batch-transform`, and `discover-qti` extend oclif's `Command` directly. The primary audiences are CI/CD pipelines automating item-bank migrations, content engineers auditing QTI packages received from vendors, and framework developers iterating on transform logic from the command line.
+`@pie-qti/transform-cli` is a Node.js command-line tool that exposes the PIE-QTI transform engine as a set of shell commands. It covers four use cases: transforming a single QTI XML item to PIE JSON (or vice versa), analyzing the composition of a QTI content package, batch-transforming entire directories or ZIP archives, and discovering the detailed structure of an IMS Content Package. Commands are parsed with `node:util` `parseArgs` through a small command layer in `src/cli/`; the `transform` command extends a shared `BaseCommand` for config file loading and plugin registration, while `analyze-qti`, `batch-transform`, and `discover-qti` extend `Command` directly. The primary audiences are CI/CD pipelines automating item-bank migrations, content engineers auditing QTI packages received from vendors, and framework developers iterating on transform logic from the command line.
 
 ---
 
@@ -71,39 +71,37 @@ At `0.1.x` the CLI's command interface, output schemas, and config format are st
 - **Performance:** `batch-transform` uses a configurable `--max-parallel` concurrency limit (default 10): packages are processed in chunks of that size, with each chunk's packages transformed concurrently (`Promise.all` over the chunk; `tools/cli/src/commands/batch-transform.ts`). For large content banks (>1,000 items), the temporary extraction and the per-package transform remain the primary bottleneck. The `analyze` command uses synchronous `fs.readFileSync` throughout; for packages with hundreds of items this is acceptable in a CLI context but would not be appropriate in a server context.
 - **Error handling:** Parse failures on individual XML files must be caught and accumulated, not thrown. The final summary must always be printed, and the temp directory must always be cleaned up, even after errors (the `try/finally` structure in `BatchTransformer.transform()` enforces this). The `transform` command exits non-zero on any error; `batch-transform` exits non-zero only when all items fail.
 - **Security:** The CLI reads files from the local filesystem only. ZIP extraction uses `extractZipToDirSafe` from `@pie-qti/ims-cp-node`, which must prevent path-traversal attacks (entries with `..` components in their paths must be rejected). The CLI does not start any network listeners or make outbound network requests.
-- **Node.js version:** Requires Node.js >=22.0.0 per `engines` in package.json, the floor oclif sets. ESM-only output (the package is `"type": "module"`).
+- **Node.js version:** Requires Node.js >=20.19.0 per `engines` in package.json, the floor of `@pie-qti/ims-cp-node` and `@pie-qti/to-pie`. ESM-only output (the package is `"type": "module"`).
 - **Stability:** At version `1.0.0-beta` (the current `1.0.0-beta.6` prerelease line) the CLI is under active development toward 1.0. Command names, flag names, and output formats are not yet considered stable. Callers in CI pipelines should pin to a specific version and review the changelog on upgrade.
 
 ---
 
 ## Design decisions
 
-### oclif over minimist / yargs / commander
+### `node:util` parseArgs over a CLI framework
 
-**Decision:** The CLI is built on oclif (`@oclif/core` ^5.1.8).
+**Decision:** Commands declare `description`, `examples`, `flags` and `args` statically on a `Command` subclass (`src/cli/command.ts`), parsed with `node:util` `parseArgs`. `src/cli/run.ts` holds the explicit command registry, dispatches `pie-transform <command>`, and generates root and per-command help from the same declarations.
 
-**Rationale:** oclif provides: automatic help generation from static metadata (`description`, `examples`, `flags`, `args`), typed flag parsing with built-in validation (required, default, `allowNo` for boolean flags), an oclif manifest that enables command discovery by scanning `dist/commands` without explicit registration, and a plugin system for future CLI-level extensions. The TypeScript class model (commands as `Command` subclasses) aligns naturally with the `BaseCommand` pattern used for shared config loading. oclif's `--help` output is well-formatted and includes examples without manual formatting.
+**Rationale:** The CLI has four commands and needs typed flags (string, integer, boolean with `--no-` negation), required and repeated positionals, and generated help. That is about 300 lines over a Node built-in, against a framework that brought 42 transitive packages into a published package. The class model keeps `BaseCommand`'s shared config loading.
 
 **Alternatives considered:**
-- `commander`: lighter, but requires manual help formatting and has no manifest or plugin system.
-- `yargs`: similar weight to oclif, but builder API is callback-based and less idiomatic with TypeScript classes.
-- `minimist` / hand-rolled: minimal overhead but no type safety on flags, no auto-help, and significantly more boilerplate per command.
+- oclif: the previous implementation; replaced for its dependency weight and the `oclif manifest` build step it required.
+- `commander` / `yargs`: smaller than oclif, still third-party code in the published graph for what `parseArgs` covers.
 
-**Consequences:** oclif adds non-trivial dependency weight (~600 KB unpacked for `@oclif/core`). The `prepack` script must run `oclif manifest` to generate `oclif.manifest.json`; forgetting this step produces a CLI where `--help` shows no commands. The manifest file must be committed or generated at build time.
+**Consequences:** A new command is added to the `COMMANDS` registry in `src/cli/run.ts`; there is no discovery by directory scan and no manifest to regenerate. Flags keep their camelCase names (`--outputDir`, `--no-cleanupTemp`).
 
 ---
 
 ### BaseCommand for shared config loading
 
-**Decision:** All commands that use the transform engine extend `BaseCommand` (which extends oclif's `Command`). `BaseCommand` exposes `createEngine(configPath?)`, which loads config from the `--config` flag or `PIE_QTI_CONFIG` env var, registers plugins and format detectors, and returns a fully-configured `TransformEngine`.
+**Decision:** All commands that use the transform engine extend `BaseCommand` (which extends `Command`). `BaseCommand` exposes `createEngine(configPath?)`, which loads config from the `--config` flag or `PIE_QTI_CONFIG` env var, registers plugins and format detectors, and returns a fully-configured `TransformEngine`.
 
 **Rationale:** Every transform-capable command (currently `transform`; eventually `batch-transform` if migrated) needs the same initialization sequence: read env config, merge file config, register plugins, register format detectors. Centralizing this in `BaseCommand` ensures it cannot be partially omitted by a new command author, and ensures every command respects both the flag and the env-var config path.
 
 **Alternatives considered:**
 - A standalone `createEngine()` utility function imported by each command: achieves the same result but requires every command to remember to call it rather than inheriting the behavior.
-- Config loaded at CLI startup and shared via oclif config: oclif's `config` object is for CLI-level settings (bin name, plugin list), not for domain configuration. Mixing them would be confusing.
 
-**Consequences:** Commands that do not use the transform engine (`analyze`, `discover-qti`) currently extend oclif's `Command` directly rather than `BaseCommand`, because they do not call `createEngine()`. If these commands are later extended to support config-driven plugins (e.g., a custom passage detector), they should be migrated to `BaseCommand`.
+**Consequences:** Commands that do not use the transform engine (`analyze`, `discover-qti`) currently extend `Command` directly rather than `BaseCommand`, because they do not call `createEngine()`. If these commands are later extended to support config-driven plugins (e.g., a custom passage detector), they should be migrated to `BaseCommand`.
 
 ---
 
@@ -114,7 +112,6 @@ At `0.1.x` the CLI's command interface, output schemas, and config format are st
 **Rationale:** The transform engine's plugin system (`loadAndRegisterPlugins`, `loadFormatDetectors`) already provides the extension mechanism needed: register custom `TransformPlugin` implementations that handle additional interaction types or vendor-specific QTI extensions. Reusing this system means plugins are shared across host applications and the CLI with no additional wrapping. There is no need to design a separate CLI plugin contract.
 
 **Alternatives considered:**
-- oclif's own plugin system (CLI plugins as npm packages that add commands): appropriate for adding new CLI commands, not for adding transform logic. The two concerns are orthogonal.
 - A CLI-specific `ICliPlugin` interface: unnecessary layering that would require plugin authors to implement two separate interfaces.
 
 **Consequences:** CLI plugins must be CommonJS/ESM modules resolvable from the path where the CLI is invoked. The config JSON's `plugins` field must use resolvable module paths. This is straightforward in a monorepo context but requires care in globally-installed deployments where the working directory may not have the plugin packages installed.
@@ -131,7 +128,7 @@ At `0.1.x` the CLI's command interface, output schemas, and config format are st
 - Always generate a manifest: forces consumers who do not need it to parse and discard it; adds latency.
 - Manifest generation as a separate `package` command: more composable but requires users to run two commands for what is logically one workflow.
 
-**Consequences:** The `--manifest` flag is reserved in the public interface but is not yet implemented in the current `BatchTransform` command (and the README does not document it) (the oclif command delegates to `BatchTransformer` which does not have manifest generation wired). This is a known gap for the `pie:qti22` direction. The flag is reserved in the public interface.
+**Consequences:** The `--manifest` flag is reserved in the public interface but is not yet implemented in the current `BatchTransform` command (and the README does not document it) (the command delegates to `BatchTransformer` which does not have manifest generation wired). This is a known gap for the `pie:qti22` direction. The flag is reserved in the public interface.
 
 ---
 
@@ -142,7 +139,7 @@ At `0.1.x` the CLI's command interface, output schemas, and config format are st
 | Custom transform plugin | `TransformPlugin` from `@pie-qti/transform-core` | Implement `TransformPlugin`; list module path in config JSON `plugins` field | Add a vendor-specific `customInteraction` handler |
 | Custom format detector | `FormatDetector` from `@pie-qti/transform-core` | Implement `FormatDetector`; list module path in config JSON `formatDetectors` field | Detect proprietary QTI dialects by namespace URI |
 | Config file | JSON matching `TransformConfig` schema | Pass via `--config <path>` or `PIE_QTI_CONFIG` env var | Per-project config checked in to the repo root |
-| Additional oclif commands | oclif `Command` subclass | Not supported in the current release; oclif's plugin system would enable this in a future version | Add a `validate` command via a CLI plugin package |
+| Additional commands | `Command` subclass in `src/cli/command.ts` | Add the class to `COMMANDS` in `src/cli/run.ts`; commands from outside the package are not supported | Add a `validate` command |
 
 ---
 
@@ -449,8 +446,8 @@ Notes: The discover-qti command uses openContentPackage which manages its own te
 
 ## Open questions
 
-- [ ] **`analyze` --json flag**: The README documents `--json` as a flag on `analyze` that outputs machine-readable JSON. The actual oclif command only defines `--output` (for Markdown) and `--recursive`/`--cleanupTemp`. Should `--json` be implemented to emit the `AnalysisResult` as structured JSON to stdout, enabling pipeline use? This would align `analyze` with `discover-qti`'s JSON-first output model.
-- [ ] **`batch-transform` does not use BaseCommand**: `BatchTransform` extends oclif `Command` directly rather than `BaseCommand`, so it does not support `--config` or `PIE_QTI_CONFIG`. The `BatchTransformer` class hardcodes `QtiToPiePlugin` and does not accept a `TransformEngine` instance. Should `batch-transform` be migrated to `BaseCommand` so that config-driven plugins apply to batch operations?
+- [ ] **`analyze` --json flag**: The README documents `--json` as a flag on `analyze` that outputs machine-readable JSON. The actual command only defines `--output` (for Markdown) and `--recursive`/`--cleanupTemp`. Should `--json` be implemented to emit the `AnalysisResult` as structured JSON to stdout, enabling pipeline use? This would align `analyze` with `discover-qti`'s JSON-first output model.
+- [ ] **`batch-transform` does not use BaseCommand**: `BatchTransform` extends `Command` directly rather than `BaseCommand`, so it does not support `--config` or `PIE_QTI_CONFIG`. The `BatchTransformer` class hardcodes `QtiToPiePlugin` and does not accept a `TransformEngine` instance. Should `batch-transform` be migrated to `BaseCommand` so that config-driven plugins apply to batch operations?
 - [x] **Error detail in BatchTransformResult** — resolved: per-item failures carry the item's `message` (or `Failed to transform …`), caught errors carry `error.message`, and only the single-item `transform` command prefixes with `Transformation failed:`.
 - [x] **`maxParallel` not applied** — resolved: packages are processed in chunks of `maxParallel` (default 10) with each chunk's packages transformed concurrently (`Promise.all` over the chunk, `tools/cli/src/commands/batch-transform.ts`), as the Performance requirement describes.
 - [ ] **`pie:qti22` direction in transform command**: The `transform` command's fallback path only handles `qti22:pie`. If a user passes `--format pie:qti22`, the fallback throws `"Unsupported transformation"`. The `createEngine()` path would need a `PieToQtiPlugin` registered. Is `pie:qti22` in the single-item `transform` command a supported use case?

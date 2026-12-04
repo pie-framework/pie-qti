@@ -5,7 +5,7 @@
  */
 
 import { escapeXmlAttribute } from '@pie-qti/qti-common/accessibility';
-import formatXml from 'xml-formatter';
+import { formatXml } from '../third-party/xml-formatter/format.js';
 import type { AssessmentItemOptions } from '../types/index.js';
 import { toQtiXhtml } from './xhtml.js';
 

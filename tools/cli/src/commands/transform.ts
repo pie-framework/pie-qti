@@ -3,7 +3,7 @@
  */
 
 import { readFile, writeFile } from 'node:fs/promises';
-import { Args, Flags } from '@oclif/core';
+import { Args, Flags } from '../cli/command.js';
 import { QtiToPiePlugin } from '@pie-qti/to-pie';
 import { ConsoleLogger } from '@pie-qti/logger/server';
 import { BaseCommand } from '../base-command.js';
@@ -12,9 +12,9 @@ export default class Transform extends BaseCommand {
   static override description = 'Transform QTI assessment items to PIE format';
 
   static override examples = [
-    '<%= config.bin %> <%= command.id %> input.xml -o output.json',
-    '<%= config.bin %> <%= command.id %> input.xml --format qti22:pie',
-    '<%= config.bin %> <%= command.id %> input.xml -o output.json --pretty',
+    'input.xml -o output.json',
+    'input.xml --format qti22:pie',
+    'input.xml -o output.json --pretty',
   ];
 
   static override flags = {

@@ -4,7 +4,7 @@ Browser-compatible IMS Content Package utilities for loading and processing QTI 
 
 ## Features
 
-- **ZIP Package Extraction**: Extract IMS Content Packages (ZIP/IMSCC) in the browser using JSZip
+- **ZIP Package Extraction**: Extract IMS Content Packages (ZIP/IMSCC) in the browser
 - **Virtual File System**: In-memory file system for accessing package contents
 - **Manifest Parsing**: Parse and resolve IMS manifest files with resource dependencies
 - **Storage Persistence**: Optional persistence using sessionStorage, localStorage, or custom backends
@@ -146,8 +146,7 @@ Main interface for accessing package contents:
 
 ## Dependencies
 
-- **jszip** - ZIP file extraction in the browser
-- **@pie-qti/ims-cp-core** - Manifest parsing and resource resolution
+- **@pie-qti/ims-cp-core** - Manifest parsing, resource resolution and ZIP reading
 
 ## License
 

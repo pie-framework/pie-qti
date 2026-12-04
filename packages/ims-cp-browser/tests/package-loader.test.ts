@@ -1,6 +1,14 @@
 import { describe, expect, test } from 'bun:test';
-import JSZip from 'jszip';
+import { strToU8, zipSync } from 'fflate';
 import { extractPackage, loadResolvedManifest } from '../src/package-loader.js';
+
+/** A zip of text entries; stored unless `deflate` is set. */
+function zip(entries: Record<string, string>, deflate = false): Uint8Array {
+	return zipSync(
+		Object.fromEntries(Object.entries(entries).map(([name, text]) => [name, strToU8(text)])),
+		{ level: deflate ? 6 : 0 },
+	);
+}
 
 describe('loadResolvedManifest', () => {
 	test('rejects unsafe manifest href and file paths', async () => {
@@ -39,11 +47,11 @@ describe('loadResolvedManifest', () => {
 	});
 
 	test('skips unsafe ZIP entries before storing package files', async () => {
-		const zip = new JSZip();
-		zip.file('imsmanifest.xml', '<manifest identifier="safe"><resources/></manifest>');
-		zip.file('%252e%252e/secret.txt', 'secret');
-		zip.file('items/item.xml', '<assessmentItem/>');
-		const data = await zip.generateAsync({ type: 'arraybuffer' });
+		const data = zip({
+			'imsmanifest.xml': '<manifest identifier="safe"><resources/></manifest>',
+			'%252e%252e/secret.txt': 'secret',
+			'items/item.xml': '<assessmentItem/>',
+		});
 
 		const extracted = await extractPackage(data as unknown as File, { maxFiles: 10 });
 
@@ -53,9 +61,9 @@ describe('loadResolvedManifest', () => {
 	});
 
 	test('fails closed when only unsafe manifest entries are present', async () => {
-		const zip = new JSZip();
-		zip.file('%252e%252e/imsmanifest.xml', '<manifest identifier="unsafe"><resources/></manifest>');
-		const data = await zip.generateAsync({ type: 'arraybuffer' });
+		const data = zip({
+			'%252e%252e/imsmanifest.xml': '<manifest identifier="unsafe"><resources/></manifest>',
+		});
 
 		await expect(extractPackage(data as unknown as File, { maxFiles: 10 })).rejects.toThrow(
 			'No imsmanifest.xml found in package'
@@ -63,10 +71,10 @@ describe('loadResolvedManifest', () => {
 	});
 
 	test('rejects ZIP entries that exceed the maximum file size', async () => {
-		const zip = new JSZip();
-		zip.file('imsmanifest.xml', '<manifest id="s"/>');
-		zip.file('items/large.txt', 'x'.repeat(1024));
-		const data = await zip.generateAsync({ type: 'arraybuffer' });
+		const data = zip({
+			'imsmanifest.xml': '<manifest id="s"/>',
+			'items/large.txt': 'x'.repeat(1024),
+		});
 
 		await expect(extractPackage(data as unknown as File, { maxFiles: 10, maxFileSize: 128 })).rejects.toThrow(
 			'items/large.txt exceeds maximum file size'
@@ -74,9 +82,9 @@ describe('loadResolvedManifest', () => {
 	});
 
 	test('rejects compressed input before parsing when its byte size exceeds the limit', async () => {
-		const zip = new JSZip();
-		zip.file('imsmanifest.xml', '<manifest identifier="safe"><resources/></manifest>');
-		const data = await zip.generateAsync({ type: 'arraybuffer' });
+		const data = zip({
+			'imsmanifest.xml': '<manifest identifier="safe"><resources/></manifest>',
+		});
 
 		await expect(
 			extractPackage(data as unknown as File, { maxCompressedSize: data.byteLength - 1 }),
@@ -84,11 +92,14 @@ describe('loadResolvedManifest', () => {
 	});
 
 	test('rejects packages whose cumulative uncompressed size exceeds the limit', async () => {
-		const zip = new JSZip();
-		zip.file('imsmanifest.xml', '<manifest identifier="safe"><resources/></manifest>');
-		zip.file('items/one.txt', 'a'.repeat(100));
-		zip.file('items/two.txt', 'b'.repeat(100));
-		const data = await zip.generateAsync({ type: 'arraybuffer', compression: 'DEFLATE' });
+		const data = zip(
+			{
+				'imsmanifest.xml': '<manifest identifier="safe"><resources/></manifest>',
+				'items/one.txt': 'a'.repeat(100),
+				'items/two.txt': 'b'.repeat(100),
+			},
+			true,
+		);
 
 		await expect(
 			extractPackage(data as unknown as File, { maxTotalUncompressedSize: 150 }),
@@ -96,10 +107,10 @@ describe('loadResolvedManifest', () => {
 	});
 
 	test('rejects packages that exceed the entry count limit', async () => {
-		const zip = new JSZip();
-		zip.file('imsmanifest.xml', '<manifest identifier="safe"><resources/></manifest>');
-		zip.file('items/item.xml', '<assessmentItem/>');
-		const data = await zip.generateAsync({ type: 'arraybuffer' });
+		const data = zip({
+			'imsmanifest.xml': '<manifest identifier="safe"><resources/></manifest>',
+			'items/item.xml': '<assessmentItem/>',
+		});
 
 		await expect(extractPackage(data as unknown as File, { maxEntries: 1 })).rejects.toThrow(
 			'maximum entry count',
@@ -107,10 +118,13 @@ describe('loadResolvedManifest', () => {
 	});
 
 	test('rejects highly compressed entries that exceed the ratio limit', async () => {
-		const zip = new JSZip();
-		zip.file('imsmanifest.xml', '<manifest identifier="safe"><resources/></manifest>');
-		zip.file('items/repetitive.txt', 'A'.repeat(16 * 1024));
-		const data = await zip.generateAsync({ type: 'arraybuffer', compression: 'DEFLATE' });
+		const data = zip(
+			{
+				'imsmanifest.xml': '<manifest identifier="safe"><resources/></manifest>',
+				'items/repetitive.txt': 'A'.repeat(16 * 1024),
+			},
+			true,
+		);
 
 		await expect(
 			extractPackage(data as unknown as File, { maxCompressionRatio: 10 }),

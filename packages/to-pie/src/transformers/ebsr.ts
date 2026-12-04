@@ -9,7 +9,6 @@
 import type { PieItem } from '@pie-qti/transform-types';
 import type { HTMLElement } from 'node-html-parser';
 import { parse } from 'node-html-parser';
-import { v4 as uuid } from 'uuid';
 import { mapChoiceLayout, type PieChoiceLayout } from '../utils/choice-layout.js';
 import { extractPromptForInteraction } from '../utils/prompt-extraction.js';
 import { createInsufficientElementsError, createMissingElementError } from '../utils/qti-errors.js';
@@ -111,7 +110,7 @@ export function transformEbsrInteractions(
     document
   );
 
-  const modelId = uuid();
+  const modelId = crypto.randomUUID();
   const scoring = deriveItemScoring(document);
 
   const pieItem: PieItem = {

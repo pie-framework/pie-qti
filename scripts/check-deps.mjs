@@ -64,7 +64,6 @@ const KNOWN_BIN_TO_PACKAGE = {
 	biome: "@biomejs/biome",
 	changeset: "@changesets/cli",
 	lefthook: "lefthook",
-	oclif: "oclif",
 	playwright: "@playwright/test",
 	"svelte-check": "svelte-check",
 	"svelte-kit": "@sveltejs/kit",

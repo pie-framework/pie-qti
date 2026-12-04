@@ -12,7 +12,6 @@
 
 import type { TransformContext, TransformOutput, VendorInfo, VendorTransformer } from '@pie-qti/transform-types';
 import type { HTMLElement } from 'node-html-parser';
-import { v4 as uuidv4 } from 'uuid';
 
 /**
  * Transforms sliderInteraction elements for Acme QTI content
@@ -59,7 +58,7 @@ export class AcmeSliderTransformer implements VendorTransformer {
       throw new Error('No assessmentItem found in QTI content');
     }
 
-    const itemId = assessmentItem.getAttribute('identifier') || `item-${uuidv4()}`;
+    const itemId = assessmentItem.getAttribute('identifier') || `item-${crypto.randomUUID()}`;
 
     // Find the slider interaction
     const sliderInteraction = parsedDoc.querySelector('sliderInteraction');
@@ -89,7 +88,7 @@ export class AcmeSliderTransformer implements VendorTransformer {
 
     // Create a simple "hello world" PIE item
     // TODO: Replace this with a proper PIE slider element once created
-    const uuid = uuidv4();
+    const uuid = crypto.randomUUID();
     const pieItem = {
       id: uuid,
       pie_id: baseId || itemId,

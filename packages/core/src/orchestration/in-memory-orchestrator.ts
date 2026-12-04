@@ -284,16 +284,7 @@ export class InMemoryOrchestrator implements WorkflowOrchestrator {
 
     const workflowPromise = definition.execute(context, input);
 
-    if (timeout) {
-      return Promise.race([
-        workflowPromise,
-        new Promise<never>((_, reject) =>
-          setTimeout(() => reject(new Error(`Workflow timeout after ${timeout}ms`)), timeout)
-        ),
-      ]);
-    }
-
-    return workflowPromise;
+    return timeout ? withTimeout(workflowPromise, timeout, `Workflow timeout after ${timeout}ms`) : workflowPromise;
   }
 
   /**
@@ -355,12 +346,7 @@ export class InMemoryOrchestrator implements WorkflowOrchestrator {
         // Execute with timeout
         const activityPromise = activity.execute(context, input);
         const result = timeout
-          ? await Promise.race([
-              activityPromise,
-              new Promise<never>((_, reject) =>
-                setTimeout(() => reject(new Error(`Activity timeout after ${timeout}ms`)), timeout)
-              ),
-            ])
+          ? await withTimeout(activityPromise, timeout, `Activity timeout after ${timeout}ms`)
           : await activityPromise;
 
         // Emit activity completed event
@@ -497,5 +483,20 @@ export class InMemoryOrchestrator implements WorkflowOrchestrator {
         console.error('Error in event listener:', error);
       }
     }
+  }
+}
+
+/** Rejects with `message` if `promise` has not settled in `ms`; the timer never outlives it. */
+async function withTimeout<T>(promise: Promise<T>, ms: number, message: string): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      promise,
+      new Promise<never>((_, reject) => {
+        timer = setTimeout(() => reject(new Error(message)), ms);
+      }),
+    ]);
+  } finally {
+    clearTimeout(timer);
   }
 }
