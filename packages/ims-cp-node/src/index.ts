@@ -482,29 +482,6 @@ export async function loadResolvedManifest(packageRoot: string): Promise<Resolve
 }
 
 /**
- * Extract a zip to a directory with the same limits as `extractZipToDirSafe`.
- * Most callers can just use `openContentPackage`.
- */
-export async function extractZipToDir(
-	zipPath: string,
-	targetDir: string,
-	options: ArchiveExtractionLimits = {},
-): Promise<void> {
-	await extractZipToDirSafe(zipPath, targetDir, options);
-}
-
-/**
- * Stream-safe extractor variant retained for API compatibility.
- */
-export async function extractZipToDirStream(
-	zipPath: string,
-	targetDir: string,
-	options: ArchiveExtractionLimits = {},
-): Promise<void> {
-	await extractZipToDirSafe(zipPath, targetDir, options);
-}
-
-/**
  * Resolved manifest with localized resource grouping.
  */
 export type LocalizedResolvedManifest = ResolvedManifest & {
