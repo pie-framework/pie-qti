@@ -21,7 +21,7 @@
       "version": "0.1.0",
       "dependencies": {
         "@acme/likert-scale-plugin": "workspace:*",
-        "@pie-players/tts-server-polly": "1.0.0-beta.12",
+        "@pie-players/tts-server-polly": "1.0.0-beta.14",
         "@pie-qti/assessment-player": "workspace:*",
         "@pie-qti/default-components": "workspace:*",
         "@pie-qti/i18n": "workspace:*",
@@ -337,12 +337,12 @@
       "name": "@pie-qti/section-player",
       "version": "1.0.0-beta.7",
       "dependencies": {
-        "@pie-players/pie-assessment-toolkit": "1.0.0-beta.12",
-        "@pie-players/pie-default-tool-loaders": "1.0.0-beta.12",
-        "@pie-players/pie-i18n-generated": "1.0.0-beta.12",
-        "@pie-players/pie-players-shared": "1.0.0-beta.12",
-        "@pie-players/pie-tool-calculator-desmos": "1.0.0-beta.12",
-        "@pie-players/pie-tool-tts-inline": "1.0.0-beta.12",
+        "@pie-players/pie-assessment-toolkit": "1.0.0-beta.14",
+        "@pie-players/pie-default-tool-loaders": "1.0.0-beta.14",
+        "@pie-players/pie-i18n-generated": "1.0.0-beta.14",
+        "@pie-players/pie-players-shared": "1.0.0-beta.14",
+        "@pie-players/pie-tool-calculator-desmos": "1.0.0-beta.14",
+        "@pie-players/pie-tool-tts-inline": "1.0.0-beta.14",
         "@pie-qti/default-components": "workspace:*",
         "@pie-qti/i18n": "workspace:*",
         "@pie-qti/ims-cp-core": "workspace:*",
@@ -666,67 +666,67 @@
 
     "@oxc-project/types": ["@oxc-project/types@0.161.0", "", {}, "sha512-9vJdwWhmlmA/bqykS4fdREI7aDvCjoYucXAB8ARsIZWFLx/1NeNXhTPgQab6ZuDp99exJXBlY1mY/oJf7rXYqg=="],
 
-    "@pie-element/shared-types": ["@pie-element/shared-types@0.2.3", "", {}, "sha512-pTsBNs52Jsau8z57l4o5UnGUfw0SjvnbILP7PWMZTLj0VhsxEAmz6BAnzOQPqOOx9xQk66Fs5ZX0jadtfFgbZQ=="],
+    "@pie-element/shared-types": ["@pie-element/shared-types@0.2.7", "", {}, "sha512-DgqV5gvPZjEFTrjDwWdluVI/fpbxxmnpK9Rrl4Ki27T4GW8MQR7hRNj9fEhCL3MpdmzIbbjnhgJ6rWsGqwlS0Q=="],
 
-    "@pie-element/shared-utils": ["@pie-element/shared-utils@0.1.6", "", { "dependencies": { "@pie-element/shared-types": "0.2.3", "dompurify": "^3.4.17" } }, "sha512-gPq+w1qavY0ff5U483sMEKA7lEc2T1jSOrWKHSKkQVrr3m3HZJu78MtruHodr2ZUDKRntBswL/6f8KUGAdoAUA=="],
+    "@pie-element/shared-utils": ["@pie-element/shared-utils@0.1.10", "", { "dependencies": { "@pie-element/shared-types": "0.2.7", "dompurify": "^3.4.18" } }, "sha512-Q3f27RqS66McDwyy1BdfhojpvCgITHV5S7snY2uN/4XMzZRlou5eoahfb+YWlhJ//KsRtOzufhRmg1H4kSO2Bg=="],
 
     "@pie-lib/math-rendering-module": ["@pie-lib/math-rendering-module@6.0.0", "", {}, "sha512-qXI7z1E8blazVDijE3ul5S25hWZGx0fRAEpuPUuNhs0R4usFJzPbg2DrAX0pEPd4Fxuz6yQkCknVtIqYWPXbSQ=="],
 
-    "@pie-players/pie-assessment-toolkit": ["@pie-players/pie-assessment-toolkit@1.0.0-beta.12", "", { "dependencies": { "@pie-players/pie-calculator": "1.0.0-beta.12", "@pie-players/pie-context": "1.0.0-beta.12", "@pie-players/pie-players-shared": "1.0.0-beta.12", "@pie-players/pie-theme": "1.0.0-beta.12", "@pie-players/pie-tts": "1.0.0-beta.12", "speech-rule-engine": "5.0.0-rc.4" } }, "sha512-Z5vUw+fCsVsvFMrs3enUFQGfiTsle1xsF0FWvbvqfMdk4+4ZPCRWt+PC8SfzFPw+ubP0n5AReZyIYgMJW0ZDfg=="],
+    "@pie-players/pie-assessment-toolkit": ["@pie-players/pie-assessment-toolkit@1.0.0-beta.14", "", { "dependencies": { "@pie-players/pie-calculator": "1.0.0-beta.14", "@pie-players/pie-context": "1.0.0-beta.14", "@pie-players/pie-players-shared": "1.0.0-beta.14", "@pie-players/pie-theme": "1.0.0-beta.14", "@pie-players/pie-tts": "1.0.0-beta.14", "speech-rule-engine": "5.0.0-rc.4" } }, "sha512-x7xGfPWY7FRz1/fBgnoRPz/H7khBtoAWhb5rEYUD19xemNX9nP+hJmkdBd+XiUfOMN2Ws6XZbVRPmulAoK9drA=="],
 
-    "@pie-players/pie-calculator": ["@pie-players/pie-calculator@1.0.0-beta.12", "", {}, "sha512-HhomlSIUD+nIy7gzpbvCjxeZSMkRKyMIhKlmRsLbl5sLhtz1aby26xsw72gJgUfcQO5BA2yFZ6lmp+D2HhZ0tw=="],
+    "@pie-players/pie-calculator": ["@pie-players/pie-calculator@1.0.0-beta.14", "", {}, "sha512-JHAIIqhPdIjECazQZKwtMoBAyl370DuTIOzPubilCUmkMjR6gpIAH1S17qYQBOMFfq9UPHrRotyOwajX13VfFw=="],
 
-    "@pie-players/pie-calculator-desmos": ["@pie-players/pie-calculator-desmos@1.0.0-beta.12", "", { "dependencies": { "@pie-players/pie-calculator": "1.0.0-beta.12", "@pie-players/pie-theme": "1.0.0-beta.12" } }, "sha512-WxKKm92opWM3SRrHSwcLP/QcXHnY9+gXmtE42b4elGwCsPqVoIfL8S9pHQGj7RYv/bfxjHxrnefMYTmas+22Tg=="],
+    "@pie-players/pie-calculator-desmos": ["@pie-players/pie-calculator-desmos@1.0.0-beta.14", "", { "dependencies": { "@pie-players/pie-calculator": "1.0.0-beta.14", "@pie-players/pie-theme": "1.0.0-beta.14" } }, "sha512-LcoDyQ+pzY7aIvN1jFSs7VK5B4D7eu9HCjFup/4HWogoOC9xqX8LgNBAr7hK+qSSjj9JFMDKaaFaQArmZchfsw=="],
 
-    "@pie-players/pie-calculator-geogebra": ["@pie-players/pie-calculator-geogebra@1.0.0-beta.12", "", { "dependencies": { "@pie-players/pie-calculator": "1.0.0-beta.12", "@pie-players/pie-theme": "1.0.0-beta.12" } }, "sha512-Q6al3HrmfwvF8UVZ/H49OTgwxBuQrkLUcPT4+JKl5n3/jhg2TINl7zSnup1oyqigOq4mirNfJDkLOTcxbM0SxQ=="],
+    "@pie-players/pie-calculator-geogebra": ["@pie-players/pie-calculator-geogebra@1.0.0-beta.14", "", { "dependencies": { "@pie-players/pie-calculator": "1.0.0-beta.14", "@pie-players/pie-theme": "1.0.0-beta.14" } }, "sha512-6YYO46SASniOOpEqp2RmlxhrUHHQls0MIeBbkVqoxWu0eEpFlQ6Mq7mTRTJWl7CKCBnU8YjrYAiR2QC6h2l7zg=="],
 
-    "@pie-players/pie-context": ["@pie-players/pie-context@1.0.0-beta.12", "", {}, "sha512-ifR38+KrOaxd9j4FIvcrPEgfxdK0dUOwracGxjxgX/PzjPYGdCbAeU+CrqRGaY1uTsu56vGMuqBM0Lb4qNYeCw=="],
+    "@pie-players/pie-context": ["@pie-players/pie-context@1.0.0-beta.14", "", {}, "sha512-P3gr6Kh2JcUgTpuUN7G8jmbWKHJPpYHvnN4eiJxW+z7GJLlVZXVjmp+D1fztcIOzwPIcKVWvQtO+UzCFN/r7lw=="],
 
-    "@pie-players/pie-default-tool-loaders": ["@pie-players/pie-default-tool-loaders@1.0.0-beta.12", "", { "dependencies": { "@pie-players/pie-assessment-toolkit": "1.0.0-beta.12", "@pie-players/pie-calculator": "1.0.0-beta.12", "@pie-players/pie-calculator-desmos": "1.0.0-beta.12", "@pie-players/pie-calculator-geogebra": "1.0.0-beta.12", "@pie-players/pie-players-shared": "1.0.0-beta.12", "@pie-players/pie-tool-annotation-toolbar": "1.0.0-beta.12", "@pie-players/pie-tool-answer-eliminator": "1.0.0-beta.12", "@pie-players/pie-tool-calculator-shared": "1.0.0-beta.12", "@pie-players/pie-tool-dictionary": "1.0.0-beta.12", "@pie-players/pie-tool-graph": "1.0.0-beta.12", "@pie-players/pie-tool-line-reader": "1.0.0-beta.12", "@pie-players/pie-tool-magnifier": "1.0.0-beta.12", "@pie-players/pie-tool-periodic-table": "1.0.0-beta.12", "@pie-players/pie-tool-picture-dictionary": "1.0.0-beta.12", "@pie-players/pie-tool-protractor": "1.0.0-beta.12", "@pie-players/pie-tool-ruler": "1.0.0-beta.12", "@pie-players/pie-tool-theme": "1.0.0-beta.12", "@pie-players/pie-tool-tts-inline": "1.0.0-beta.12", "@pie-players/tts-client-server": "1.0.0-beta.12" } }, "sha512-vn1/1erVmYo+Sonrrm92Nl3264sX82Uzh6cH5/vcMXIp8KmB/KkUAqvX7W6DGgTNP80jsMdMZfZ2RnWzWWwoog=="],
+    "@pie-players/pie-default-tool-loaders": ["@pie-players/pie-default-tool-loaders@1.0.0-beta.14", "", { "dependencies": { "@pie-players/pie-assessment-toolkit": "1.0.0-beta.14", "@pie-players/pie-calculator": "1.0.0-beta.14", "@pie-players/pie-calculator-desmos": "1.0.0-beta.14", "@pie-players/pie-calculator-geogebra": "1.0.0-beta.14", "@pie-players/pie-players-shared": "1.0.0-beta.14", "@pie-players/pie-tool-annotation-toolbar": "1.0.0-beta.14", "@pie-players/pie-tool-answer-eliminator": "1.0.0-beta.14", "@pie-players/pie-tool-calculator-shared": "1.0.0-beta.14", "@pie-players/pie-tool-dictionary": "1.0.0-beta.14", "@pie-players/pie-tool-graph": "1.0.0-beta.14", "@pie-players/pie-tool-line-reader": "1.0.0-beta.14", "@pie-players/pie-tool-magnifier": "1.0.0-beta.14", "@pie-players/pie-tool-periodic-table": "1.0.0-beta.14", "@pie-players/pie-tool-picture-dictionary": "1.0.0-beta.14", "@pie-players/pie-tool-protractor": "1.0.0-beta.14", "@pie-players/pie-tool-ruler": "1.0.0-beta.14", "@pie-players/pie-tool-theme": "1.0.0-beta.14", "@pie-players/pie-tool-tts-inline": "1.0.0-beta.14", "@pie-players/tts-client-server": "1.0.0-beta.14" } }, "sha512-TaPLiLxzo6iBejM4UFTncIg9nd1foCmanMsRFF6C+gj2lTjsKpbSs5ccGCk1Vmd+CQcIyhtbp+W/EU9VcazmBQ=="],
 
-    "@pie-players/pie-i18n-generated": ["@pie-players/pie-i18n-generated@1.0.0-beta.12", "", {}, "sha512-XLp2i5rU7wXZF0HnvzeD8kZo6fylwDKe9jfoqzCdugZx8Qoes7uwqpOeMe55+n1FEwtMudFJSYy2S+0P+JnpHg=="],
+    "@pie-players/pie-i18n-generated": ["@pie-players/pie-i18n-generated@1.0.0-beta.14", "", {}, "sha512-qQV1tIIL2A3IDhm30bkifO59vBI/ud1TIoDe7eW78aaI9Lj0olC3M1oObaEfvu4nYQCJQcl/3NmZi98s46Mlpg=="],
 
-    "@pie-players/pie-language-tags": ["@pie-players/pie-language-tags@1.0.0-beta.12", "", {}, "sha512-LIY7Huhpq//U/N8Q7+m5En9CaYy9h63uR7enLNL3qnZpDZUk0X5QKOK5daUKpuwyRTn4AXcr9ZlujtR0a3p17w=="],
+    "@pie-players/pie-language-tags": ["@pie-players/pie-language-tags@1.0.0-beta.14", "", {}, "sha512-nb9drz0lHwoaTO8WM7j5+KkK0tL1FQxjbYb0xTm2v7KEmAcIVwYwoEEI23i8tPyqaKXO7flP5BIDPWbeiczxpw=="],
 
-    "@pie-players/pie-players-shared": ["@pie-players/pie-players-shared@1.0.0-beta.12", "", { "dependencies": { "@pie-element/shared-utils": "0.1.6", "@pie-lib/math-rendering-module": "6.0.0", "@pie-players/pie-language-tags": "1.0.0-beta.12", "dompurify": "^3.4.17", "ipaddr.js": "^2.5.0", "semver": "^7.8.6" } }, "sha512-DkNHfWsGUW0g33DbDQJp6PhhDRIRNzbNRc0w69zUiknUeU4MFtIv40sDxbUvjh6kLKxfeBbIukw+pz4828Bjog=="],
+    "@pie-players/pie-players-shared": ["@pie-players/pie-players-shared@1.0.0-beta.14", "", { "dependencies": { "@pie-element/shared-utils": "0.1.10", "@pie-lib/math-rendering-module": "6.0.0", "@pie-players/pie-language-tags": "1.0.0-beta.14", "dompurify": "^3.5.0" } }, "sha512-roBXwRKHL4MUh1s+/BmQsS37ykICpk11NXLl8swVSx+tJQcDJoVGdKxEs08gZLvv4apd2KGj1oZqzTJUCFpMdw=="],
 
-    "@pie-players/pie-theme": ["@pie-players/pie-theme@1.0.0-beta.12", "", {}, "sha512-Mh7X9ejwme3JbJgxQCHCgZeTAc61UDOnntz0XXqoyXKbaJ2Ld3voEoiZVk2d1d7CsEcv82UqEhDhZD7mviynBA=="],
+    "@pie-players/pie-theme": ["@pie-players/pie-theme@1.0.0-beta.14", "", {}, "sha512-9r/oK1amorZ/ovLnBFsDQPWphAM8SNcYWeI0zl8Iua8PZQVIhNJwQP3kQjE06VfsFo3ewDMh4GL7/MBF5wym+g=="],
 
-    "@pie-players/pie-tool-annotation-toolbar": ["@pie-players/pie-tool-annotation-toolbar@1.0.0-beta.12", "", { "dependencies": { "@pie-players/pie-assessment-toolkit": "1.0.0-beta.12", "@pie-players/pie-players-shared": "1.0.0-beta.12" } }, "sha512-cJUyfsGYATCmPAEVUIUQRECWXOo2MygU2gF0/Uxaq1xlZlf1UYEsE9zEIKLuNdj7QG4WSYZSlGiKy74o/k3dgw=="],
+    "@pie-players/pie-tool-annotation-toolbar": ["@pie-players/pie-tool-annotation-toolbar@1.0.0-beta.14", "", { "dependencies": { "@pie-players/pie-assessment-toolkit": "1.0.0-beta.14", "@pie-players/pie-players-shared": "1.0.0-beta.14" } }, "sha512-RWCdj86IPn/7QjyXAUh0LETEAF4mk5MYA7SBSqZbOhJJ/EvIr0XcbGFU3XlYacvxLD/OPQ4Eku+8rCtdY5rYKQ=="],
 
-    "@pie-players/pie-tool-answer-eliminator": ["@pie-players/pie-tool-answer-eliminator@1.0.0-beta.12", "", { "dependencies": { "@pie-players/pie-assessment-toolkit": "1.0.0-beta.12", "@pie-players/pie-players-shared": "1.0.0-beta.12" } }, "sha512-rJkDylWzczZ1eauI2Ep2e80yb0m8LVYn//yTfBbw7dV7AcdlP/3+wObQ+tgU1DpqJg7MXHeXHZJnHDX1CKryQQ=="],
+    "@pie-players/pie-tool-answer-eliminator": ["@pie-players/pie-tool-answer-eliminator@1.0.0-beta.14", "", { "dependencies": { "@pie-players/pie-assessment-toolkit": "1.0.0-beta.14", "@pie-players/pie-players-shared": "1.0.0-beta.14" } }, "sha512-we+T7KmLwFRm7z+/j0a0VBxq/5gSSLyl9WOCwqAnXqaooaIWIx8kTS3V14WtVVQzAdLjGBXfhDzjYgourMrxAQ=="],
 
-    "@pie-players/pie-tool-calculator-desmos": ["@pie-players/pie-tool-calculator-desmos@1.0.0-beta.12", "", { "dependencies": { "@pie-players/pie-calculator": "1.0.0-beta.12", "@pie-players/pie-tool-calculator-shared": "1.0.0-beta.12" } }, "sha512-wzeC643Zjwqlt38GMdKUfzgqrTLOG5VbFJ0qz/JvwkJovcE3O+tS5zrxV+Ihwb1Lc5WzWV/j0gDuFjO8TYYr6w=="],
+    "@pie-players/pie-tool-calculator-desmos": ["@pie-players/pie-tool-calculator-desmos@1.0.0-beta.14", "", { "dependencies": { "@pie-players/pie-calculator": "1.0.0-beta.14", "@pie-players/pie-tool-calculator-shared": "1.0.0-beta.14" } }, "sha512-YcT67906V8VK4v8txzez+aSMg75cR015BNRWShS/ZWPpF30G1GrkyFV5YOosHtp/H60FIrWPF0GuLrTPN57b8g=="],
 
-    "@pie-players/pie-tool-calculator-shared": ["@pie-players/pie-tool-calculator-shared@1.0.0-beta.12", "", { "dependencies": { "@pie-players/pie-assessment-toolkit": "1.0.0-beta.12", "@pie-players/pie-calculator": "1.0.0-beta.12", "@pie-players/pie-players-shared": "1.0.0-beta.12" } }, "sha512-egeY2UWDTBMVmM9qgLIVZ3oVwYkTdOtjo0XwzJEEHkGxIxsyngUxtpAtAHH4xn5FEPfBceMmdLtRcstbC/Df3w=="],
+    "@pie-players/pie-tool-calculator-shared": ["@pie-players/pie-tool-calculator-shared@1.0.0-beta.14", "", { "dependencies": { "@pie-players/pie-assessment-toolkit": "1.0.0-beta.14", "@pie-players/pie-calculator": "1.0.0-beta.14", "@pie-players/pie-players-shared": "1.0.0-beta.14" } }, "sha512-dKVJvsbnVhO1yJloTjjNhc1er0veA3AiVCpDDVzF8VvoUp7R/sIIMP4c5EKmCUTHwoC4oNu7OVbukLL4gWfX9Q=="],
 
-    "@pie-players/pie-tool-dictionary": ["@pie-players/pie-tool-dictionary@1.0.0-beta.12", "", { "dependencies": { "@pie-players/pie-assessment-toolkit": "1.0.0-beta.12", "@pie-players/pie-players-shared": "1.0.0-beta.12" } }, "sha512-9ODMz5pu2qbTjpUdKkyzT9aGd6Go+P4qUbEU3dKddA0JMHp5ucXWHQLo2cBnbgbr/6xVriBC1wJGGyZ5JZOZug=="],
+    "@pie-players/pie-tool-dictionary": ["@pie-players/pie-tool-dictionary@1.0.0-beta.14", "", { "dependencies": { "@pie-players/pie-assessment-toolkit": "1.0.0-beta.14", "@pie-players/pie-players-shared": "1.0.0-beta.14" } }, "sha512-cJYtDTwKHKG4RRWKG+bvv7p/Vd4RA6zqdvAc7OKRim7Q5FRQTJyI2DUoMwp0iEe0tMqERWAzKHNCvMVRfy3Nxg=="],
 
-    "@pie-players/pie-tool-graph": ["@pie-players/pie-tool-graph@1.0.0-beta.12", "", { "dependencies": { "@pie-players/pie-assessment-toolkit": "1.0.0-beta.12", "@pie-players/pie-players-shared": "1.0.0-beta.12" } }, "sha512-FVNnZB5djcUO/DADIfQki1xjOl+aYvYkS1IMEeVoTK3pQvouiyaD6saIyhhdNru7hiKG8R1R6CSRhXLDTf4IFw=="],
+    "@pie-players/pie-tool-graph": ["@pie-players/pie-tool-graph@1.0.0-beta.14", "", { "dependencies": { "@pie-players/pie-assessment-toolkit": "1.0.0-beta.14", "@pie-players/pie-players-shared": "1.0.0-beta.14" } }, "sha512-ycBI7oLgA/ET6HFB5V/CaAUb5Mnx3Z4bMdZ0+7FW6kGMFYTH5PU40vU44vEXAwo1X5md2SNxqjYkDgfZSVhNRg=="],
 
-    "@pie-players/pie-tool-line-reader": ["@pie-players/pie-tool-line-reader@1.0.0-beta.12", "", { "dependencies": { "@pie-players/pie-assessment-toolkit": "1.0.0-beta.12", "@pie-players/pie-players-shared": "1.0.0-beta.12" } }, "sha512-W9GH4oYyeiDc+OgGdfoQu4O30bHqOkS6xh4u1eI0Pvo/EMbH1Gen7NN5rYINLkxzapKyAwJmlng8PYvFsS8uFQ=="],
+    "@pie-players/pie-tool-line-reader": ["@pie-players/pie-tool-line-reader@1.0.0-beta.14", "", { "dependencies": { "@pie-players/pie-assessment-toolkit": "1.0.0-beta.14", "@pie-players/pie-players-shared": "1.0.0-beta.14" } }, "sha512-7Lz12JTd2jYNYHzoZk3FmeO+DK36amWFhvhZAyimysXg+4ZmxPXg0T99eFeBjb/HjIFi/QHAb+7iMxxbrLQAuA=="],
 
-    "@pie-players/pie-tool-magnifier": ["@pie-players/pie-tool-magnifier@1.0.0-beta.12", "", { "dependencies": { "@pie-players/pie-assessment-toolkit": "1.0.0-beta.12", "@pie-players/pie-players-shared": "1.0.0-beta.12" } }, "sha512-FqZDoSuLSpBYaohAzIX5O7sJzem7oh0ZZ6NuJ8UryMJCES3gcKtnUt7YY6hdMkzPPKjbkXqO7zeSECnAH6rAqQ=="],
+    "@pie-players/pie-tool-magnifier": ["@pie-players/pie-tool-magnifier@1.0.0-beta.14", "", { "dependencies": { "@pie-players/pie-assessment-toolkit": "1.0.0-beta.14", "@pie-players/pie-players-shared": "1.0.0-beta.14" } }, "sha512-FIzHCf6ox2NPA0P5d9t4j1YcNjci0QgKurRUTD+W/Ocb2EiYCxfHl+Hs1sGNJ0rtVY8mknro0PAP1u4CTGCWvA=="],
 
-    "@pie-players/pie-tool-periodic-table": ["@pie-players/pie-tool-periodic-table@1.0.0-beta.12", "", { "dependencies": { "@pie-players/pie-assessment-toolkit": "1.0.0-beta.12", "@pie-players/pie-players-shared": "1.0.0-beta.12" } }, "sha512-OFEsUOWn8udlALSt2qLR6bmRBvnOUsJ/cI7oYOuEbHthHeeOkkQJuEMWQm/lOsoQE/2KK1pIrZ4ZwR4Zngodkw=="],
+    "@pie-players/pie-tool-periodic-table": ["@pie-players/pie-tool-periodic-table@1.0.0-beta.14", "", { "dependencies": { "@pie-players/pie-assessment-toolkit": "1.0.0-beta.14", "@pie-players/pie-players-shared": "1.0.0-beta.14" } }, "sha512-A+UyVkM2jwDdjwdHNR94Ix5amqhcqMiGdL4W8rACuX3pPMBvlxWuDDrn9cLSEKOYsMAenrIT9LaTbMFvazdStQ=="],
 
-    "@pie-players/pie-tool-picture-dictionary": ["@pie-players/pie-tool-picture-dictionary@1.0.0-beta.12", "", { "dependencies": { "@pie-players/pie-assessment-toolkit": "1.0.0-beta.12", "@pie-players/pie-players-shared": "1.0.0-beta.12" } }, "sha512-y286nJnBtoV9tGxolbjHMf7fDJmeuKN4Cbh7xAd4exB49Eg0/hE09DW1xhLmJOk6tTdvg4r5Vj7m+1gdSSqpew=="],
+    "@pie-players/pie-tool-picture-dictionary": ["@pie-players/pie-tool-picture-dictionary@1.0.0-beta.14", "", { "dependencies": { "@pie-players/pie-assessment-toolkit": "1.0.0-beta.14", "@pie-players/pie-players-shared": "1.0.0-beta.14" } }, "sha512-LToux7FMpBKs2qXuTS/pAFi/syT/JEY/DaZWz4krRr2graNho39HxfDm5HNli6e/ceaDONZzrZJ5oBEx/OFa5g=="],
 
-    "@pie-players/pie-tool-protractor": ["@pie-players/pie-tool-protractor@1.0.0-beta.12", "", { "dependencies": { "@pie-players/pie-assessment-toolkit": "1.0.0-beta.12", "@pie-players/pie-players-shared": "1.0.0-beta.12" } }, "sha512-78yW0XBNAO/rXB2ZrG8KEQYivPEziAf5yqcYYgH/wPh0U81xDDFM3fOnC1RZxqNvpauLiZMFmsZOWKuA1AOqdQ=="],
+    "@pie-players/pie-tool-protractor": ["@pie-players/pie-tool-protractor@1.0.0-beta.14", "", { "dependencies": { "@pie-players/pie-assessment-toolkit": "1.0.0-beta.14", "@pie-players/pie-players-shared": "1.0.0-beta.14" } }, "sha512-ctyYwrFcN558GcPH4Y20PQ9YPae8ZF4y1Ej6hJZqjcCBtnSxa+JKKLDuXfj4crZeCmi3mNuAF6Jpnd8VCcJWew=="],
 
-    "@pie-players/pie-tool-ruler": ["@pie-players/pie-tool-ruler@1.0.0-beta.12", "", { "dependencies": { "@pie-players/pie-assessment-toolkit": "1.0.0-beta.12", "@pie-players/pie-players-shared": "1.0.0-beta.12" } }, "sha512-FmY5izhdPgTEseBkH8fiNRscFNCO4ZaW2OPucaYgTVYz6sLjU6L6SyBoXFXDJr9K1wPouTi5jH3o3AYlyFxKLw=="],
+    "@pie-players/pie-tool-ruler": ["@pie-players/pie-tool-ruler@1.0.0-beta.14", "", { "dependencies": { "@pie-players/pie-assessment-toolkit": "1.0.0-beta.14", "@pie-players/pie-players-shared": "1.0.0-beta.14" } }, "sha512-imkWn05Gdf1LFq/RCTfhDAU9Gmm3be6qVEPrNNk6tgkZlJe6/xiimPxaBxoi2GZVBFVMSQ1Z3JNidp5TCt6zQg=="],
 
-    "@pie-players/pie-tool-theme": ["@pie-players/pie-tool-theme@1.0.0-beta.12", "", { "dependencies": { "@pie-players/pie-assessment-toolkit": "1.0.0-beta.12", "@pie-players/pie-players-shared": "1.0.0-beta.12", "@pie-players/pie-theme": "1.0.0-beta.12" } }, "sha512-AcxRPp/JCSOv4ctZgVjLGCY58+y+9D+M742unU8LtF4EXX+rKDs8tNh+CzF8S/hSniNKqTus0FABShcymw5Y9g=="],
+    "@pie-players/pie-tool-theme": ["@pie-players/pie-tool-theme@1.0.0-beta.14", "", { "dependencies": { "@pie-players/pie-assessment-toolkit": "1.0.0-beta.14", "@pie-players/pie-players-shared": "1.0.0-beta.14", "@pie-players/pie-theme": "1.0.0-beta.14" } }, "sha512-6JHegpulfvOa06ro0BM6o0T6lu/2PZRYReDm9hNlirRqTKvZRDVU5TdnH6eWcExVcf5PyC1dhVVuI6BjJdj4mA=="],
 
-    "@pie-players/pie-tool-tts-inline": ["@pie-players/pie-tool-tts-inline@1.0.0-beta.12", "", { "dependencies": { "@pie-players/pie-assessment-toolkit": "1.0.0-beta.12", "@pie-players/pie-players-shared": "1.0.0-beta.12" } }, "sha512-Ct1lhpstyjBlmJp8wED0VCkUCAynMBbnsY3IwcyNNLV800KSPvHteVsXFjAnTvUne2B5f/PEkvIxQwDpqNAzxw=="],
+    "@pie-players/pie-tool-tts-inline": ["@pie-players/pie-tool-tts-inline@1.0.0-beta.14", "", { "dependencies": { "@pie-players/pie-assessment-toolkit": "1.0.0-beta.14", "@pie-players/pie-players-shared": "1.0.0-beta.14" } }, "sha512-MjLdApD5TNg+fLU6R/NtXjmuF7fCoG/FBaMHibqg0KouYoeqsFr6OWhVcvl46imTZP3yBL87dNAays7wIw0MUg=="],
 
-    "@pie-players/pie-tts": ["@pie-players/pie-tts@1.0.0-beta.12", "", {}, "sha512-j5ktbZ2OtMPQrn/n9U6e5FL8O6pycZMj/V23pOkEo7QL9VepPCgTIAo4MQp/2y/m0wvuS136mPBKIVLhU3Ttiw=="],
+    "@pie-players/pie-tts": ["@pie-players/pie-tts@1.0.0-beta.14", "", {}, "sha512-1NeEtS/LBNS3GB/seIuAJpnjjNdO0a8qSvG+Z7dTQLB411bmlb5OlJO7j4Ai2b9gZss184ZhJdnkDgXXTzKFsw=="],
 
-    "@pie-players/tts-client-server": ["@pie-players/tts-client-server@1.0.0-beta.12", "", { "dependencies": { "@pie-players/pie-players-shared": "1.0.0-beta.12", "@pie-players/pie-tts": "1.0.0-beta.12" } }, "sha512-j2Cc4g9RGE3raPG/79IxHjwysutFqi0wNiNfUMyotPIwTz9K+fG6y630DYA0dIhSq7pvO08Um+4fbY7NysuCUQ=="],
+    "@pie-players/tts-client-server": ["@pie-players/tts-client-server@1.0.0-beta.14", "", { "dependencies": { "@pie-players/pie-players-shared": "1.0.0-beta.14", "@pie-players/pie-tts": "1.0.0-beta.14" } }, "sha512-j+3xcYEmA5E3LRMAnb+Tvg91LvrGlRvMBs7mOVVwckyobeY2JgYZrfQ86LIIY4BAMsdznyn8lcbgdw/qxUyuhw=="],
 
-    "@pie-players/tts-server-core": ["@pie-players/tts-server-core@1.0.0-beta.12", "", { "dependencies": { "@pie-players/pie-tts": "1.0.0-beta.12" } }, "sha512-oyke8/ZqhWf9HUoZ/QMaUE3L7Ol5AFYiZPU9ins4uy5EXfXg0JzZTKdpvORcOjNC435ibmICjZxgHkm6sgcWYg=="],
+    "@pie-players/tts-server-core": ["@pie-players/tts-server-core@1.0.0-beta.14", "", { "dependencies": { "@pie-players/pie-tts": "1.0.0-beta.14" } }, "sha512-NpzvVSE4r6ks08yBDnUcOz9p7H7hBwll6WPJrGRsqZHyba2P7v9cv0Acnj3YRSBqtm1MNH/53JufG6XqZbPRrQ=="],
 
-    "@pie-players/tts-server-polly": ["@pie-players/tts-server-polly@1.0.0-beta.12", "", { "dependencies": { "@aws-sdk/client-polly": "^3.1173.0", "@pie-players/tts-server-core": "1.0.0-beta.12" } }, "sha512-rdcP4vrY1YP/ps9mglNmk8P6xj99GWy12pbd159DhQdHFYcBnUzfs8Awu87U8L26aSIDuaUEa0uywGAXrKIcKQ=="],
+    "@pie-players/tts-server-polly": ["@pie-players/tts-server-polly@1.0.0-beta.14", "", { "dependencies": { "@aws-sdk/client-polly": "^3.1173.0", "@pie-players/tts-server-core": "1.0.0-beta.14" } }, "sha512-RVK31dXThRLg3Xi5gnOb0gFbObRYioSXI1yzVgfRlDcwwY2rwMuWrCZcfxHZKO1hTkYT91VZPY7mBBk6oCXDFw=="],
 
     "@pie-qti/app-demo": ["@pie-qti/app-demo@workspace:apps/demo"],
 
@@ -1143,8 +1143,6 @@
     "import-meta-resolve": ["import-meta-resolve@4.2.0", "", {}, "sha512-Iqv2fzaTQN28s/FwZAoFq0ZSs/7hMAHJVX+w8PZl3cY19Pxk6jFFalxQoIfW2826i/fDLXv8IiEZRIT0lDuWcg=="],
 
     "imurmurhash": ["imurmurhash@0.1.4", "", {}, "sha512-JmXMZ6wuvDmLiHEml9ykzqO6lwFbof0GG4IkcGaENdCRDDmMVnny7s5HsIgHCbaq0w2MyPhDqkhTUgS2LU2PHA=="],
-
-    "ipaddr.js": ["ipaddr.js@2.5.0", "", {}, "sha512-aq+t5NAc+cS6rZQQVWC2x98CPqGtKKTMDd4Gaodv0wShnItdKg/51djkGJ1hqH+Oy0ivDftCbSLCQob8zso01w=="],
 
     "is-alphabetical": ["is-alphabetical@2.0.1", "", {}, "sha512-FWyyY60MeTNyeSRpkM2Iry0G9hpr7/9kD40mD/cGQEuilcZYS4okz8SN2Q6rLCJ8gbCt6fN+rC+6tMGS99LaxQ=="],
 
