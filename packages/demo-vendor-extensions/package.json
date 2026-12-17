@@ -19,7 +19,7 @@
   },
   "dependencies": {
     "@pie-qti/transform-types": "workspace:*",
-    "node-html-parser": "^9.0.10"
+    "node-html-parser": "^9.0.22"
   },
   "devDependencies": {
     "typescript": "^6.0.3"

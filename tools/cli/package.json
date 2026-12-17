@@ -25,7 +25,7 @@
 		"@pie-qti/to-pie": "workspace:*",
 		"@pie-qti/transform-core": "workspace:*",
 		"@pie-qti/transform-types": "workspace:*",
-		"node-html-parser": "^9.0.10"
+		"node-html-parser": "^9.0.22"
 	},
 	"devDependencies": {
 		"@types/node": "^26.6.11",

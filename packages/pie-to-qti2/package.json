@@ -34,7 +34,7 @@
 	"dependencies": {
 		"@pie-qti/qti-common": "workspace:*",
 		"@pie-qti/transform-types": "workspace:*",
-		"node-html-parser": "^9.0.10"
+		"node-html-parser": "^9.0.22"
 	},
 	"devDependencies": {
 		"@pie-qti/item-player": "workspace:*",
