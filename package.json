@@ -81,7 +81,7 @@
     "check:i18n": "bun run --cwd packages/i18n check:i18n"
   },
   "devDependencies": {
-    "@arethetypeswrong/cli": "^0.18.5",
+    "@arethetypeswrong/cli": "^0.18.6",
     "@biomejs/biome": "^2.6.11",
     "@changesets/cli": "^3.2.0",
     "@dotenvx/dotenvx": "^2.38.2",
