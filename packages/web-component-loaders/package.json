@@ -8,7 +8,7 @@
   "devDependencies": {
     "@pie-qti/default-components": "workspace:*",
     "@pie-qti/theme-daisyui": "workspace:*",
-    "typescript": "^6.0.3"
+    "typescript": "^7.1.2"
   },
   "exports": {
     ".": {

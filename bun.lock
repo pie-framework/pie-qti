@@ -13,7 +13,7 @@
         "lefthook": "^2.3.2",
         "publint": "^0.3.25",
         "turbo": "^2.11.14",
-        "typescript": "^6.0.3",
+        "typescript": "^7.1.2",
       },
     },
     "apps/demo": {
@@ -60,7 +60,7 @@
         "svelte": "^5.60.2",
         "svelte-check": "^4.7.9",
         "tailwindcss": "^4.3.5",
-        "typescript": "^6.0.3",
+        "typescript": "^7.1.2",
         "vite": "^8.4.2",
       },
     },
@@ -78,7 +78,7 @@
         "svelte": "^5.60.2",
         "svelte-check": "^4.7.9",
         "tailwindcss": "^4.3.5",
-        "typescript": "^6.0.3",
+        "typescript": "^7.1.2",
         "vite": "^8.4.2",
       },
     },
@@ -89,7 +89,7 @@
         "@pie-qti/item-player": "workspace:*",
         "@types/bun": "^1.4.5",
         "node-html-parser": "^9.0.22",
-        "typescript": "^6.0.3",
+        "typescript": "^7.1.2",
       },
       "peerDependencies": {
         "@pie-qti/item-player": "workspace:*",
@@ -115,7 +115,7 @@
         "jsdom": "^31.2.0",
         "svelte": "^5.60.2",
         "svelte-check": "^4.7.9",
-        "typescript": "^6.0.3",
+        "typescript": "^7.1.2",
         "vite": "^8.4.2",
         "vitest": "^5.1.2",
       },
@@ -129,7 +129,7 @@
       "devDependencies": {
         "@biomejs/biome": "^2.6.11",
         "@types/node": "^26.6.12",
-        "typescript": "^6.0.3",
+        "typescript": "^7.1.2",
       },
     },
     "packages/core": {
@@ -143,7 +143,7 @@
       },
       "devDependencies": {
         "@pie-qti/test-utils": "workspace:*",
-        "typescript": "^6.0.3",
+        "typescript": "^7.1.2",
       },
     },
     "packages/default-components": {
@@ -168,7 +168,7 @@
         "linkedom": "^0.18.15",
         "svelte": "^5.60.2",
         "svelte-check": "^4.7.9",
-        "typescript": "^6.0.3",
+        "typescript": "^7.1.2",
         "vite": "^8.4.2",
         "vitest": "^5.1.2",
       },
@@ -181,7 +181,7 @@
         "node-html-parser": "^9.0.22",
       },
       "devDependencies": {
-        "typescript": "^6.0.3",
+        "typescript": "^7.1.2",
       },
     },
     "packages/i18n": {
@@ -191,7 +191,7 @@
         "@types/bun": "^1.4.5",
         "svelte": "^5.60.2",
         "svelte-check": "^4.7.9",
-        "typescript": "^6.0.3",
+        "typescript": "^7.1.2",
       },
     },
     "packages/ims-cp-browser": {
@@ -202,7 +202,7 @@
       },
       "devDependencies": {
         "fflate": "0.8.4",
-        "typescript": "^6.0.3",
+        "typescript": "^7.1.2",
       },
     },
     "packages/ims-cp-core": {
@@ -214,7 +214,7 @@
         "node-html-parser": "^9.0.22",
       },
       "devDependencies": {
-        "typescript": "^6.0.3",
+        "typescript": "^7.1.2",
       },
     },
     "packages/ims-cp-node": {
@@ -225,7 +225,7 @@
       },
       "devDependencies": {
         "@types/node": "^26.6.12",
-        "typescript": "^6.0.3",
+        "typescript": "^7.1.2",
       },
     },
     "packages/item-player": {
@@ -246,7 +246,7 @@
         "linkedom": "^0.18.15",
         "svelte": "^5.60.2",
         "svelte-check": "^4.7.9",
-        "typescript": "^6.0.3",
+        "typescript": "^7.1.2",
         "vite": "^8.4.2",
         "vite-plugin-dts": "^5.1.2",
         "vitest": "^5.1.2",
@@ -256,7 +256,7 @@
       "name": "@pie-qti/logger",
       "version": "1.0.0-beta.7",
       "devDependencies": {
-        "typescript": "^6.0.3",
+        "typescript": "^7.1.2",
       },
     },
     "packages/pci-runner": {
@@ -267,7 +267,7 @@
       },
       "devDependencies": {
         "@biomejs/biome": "^2.6.11",
-        "typescript": "^6.0.3",
+        "typescript": "^7.1.2",
         "vite": "^8.4.2",
       },
     },
@@ -282,7 +282,7 @@
       "devDependencies": {
         "@pie-qti/item-player": "workspace:*",
         "@pie-qti/to-pie": "workspace:*",
-        "typescript": "^6.0.3",
+        "typescript": "^7.1.2",
         "xmllint-wasm": "^5.3.0",
       },
     },
@@ -304,7 +304,7 @@
         "esbuild": "^0.28.2",
         "linkedom": "^0.18.15",
         "svelte": "^5.60.2",
-        "typescript": "^6.0.3",
+        "typescript": "^7.1.2",
         "vite": "^8.4.2",
       },
     },
@@ -317,7 +317,7 @@
       "devDependencies": {
         "@types/bun": "^1.4.5",
         "@xmldom/xmldom": "^0.9.12",
-        "typescript": "^6.0.3",
+        "typescript": "^7.1.2",
       },
     },
     "packages/qti-processing": {
@@ -330,7 +330,7 @@
       "devDependencies": {
         "@biomejs/biome": "^2.6.11",
         "@types/node": "^26.6.12",
-        "typescript": "^6.0.3",
+        "typescript": "^7.1.2",
       },
     },
     "packages/section-player": {
@@ -357,7 +357,7 @@
         "linkedom": "^0.18.15",
         "svelte": "^5.60.2",
         "svelte-check": "^4.7.9",
-        "typescript": "^6.0.3",
+        "typescript": "^7.1.2",
         "vite": "^8.4.2",
         "vitest": "^5.1.2",
       },
@@ -369,7 +369,7 @@
         "@pie-qti/transform-types": "workspace:*",
       },
       "devDependencies": {
-        "typescript": "^6.0.3",
+        "typescript": "^7.1.2",
       },
     },
     "packages/test-utils": {
@@ -382,7 +382,7 @@
       "devDependencies": {
         "@types/bun": "^1.4.5",
         "node-html-parser": "^9.0.22",
-        "typescript": "^6.0.3",
+        "typescript": "^7.1.2",
       },
     },
     "packages/theme": {
@@ -390,7 +390,7 @@
       "version": "1.0.0-beta.7",
       "devDependencies": {
         "@biomejs/biome": "^2.6.11",
-        "typescript": "^6.0.3",
+        "typescript": "^7.1.2",
       },
     },
     "packages/theme-daisyui": {
@@ -399,7 +399,7 @@
       "devDependencies": {
         "@biomejs/biome": "^2.6.11",
         "daisyui": "^5.8.3",
-        "typescript": "^6.0.3",
+        "typescript": "^7.1.2",
       },
     },
     "packages/to-pie": {
@@ -417,7 +417,7 @@
       "devDependencies": {
         "@pie-qti/test-utils": "workspace:*",
         "@pie-qti/transform-core": "workspace:*",
-        "typescript": "^6.0.3",
+        "typescript": "^7.1.2",
       },
     },
     "packages/types": {
@@ -428,7 +428,7 @@
         "node-html-parser": "^9.0.22",
       },
       "devDependencies": {
-        "typescript": "^6.0.3",
+        "typescript": "^7.1.2",
       },
     },
     "packages/typeset-katex": {
@@ -439,7 +439,7 @@
       },
       "devDependencies": {
         "linkedom": "^0.18.15",
-        "typescript": "^6.0.3",
+        "typescript": "^7.1.2",
       },
     },
     "packages/web-component-loaders": {
@@ -451,7 +451,7 @@
       "devDependencies": {
         "@pie-qti/default-components": "workspace:*",
         "@pie-qti/theme-daisyui": "workspace:*",
-        "typescript": "^6.0.3",
+        "typescript": "^7.1.2",
       },
     },
     "tools/cli": {
@@ -470,7 +470,7 @@
       },
       "devDependencies": {
         "@types/node": "^26.6.12",
-        "typescript": "^6.0.3",
+        "typescript": "^7.1.2",
       },
     },
   },
@@ -974,6 +974,48 @@
 
     "@types/unist": ["@types/unist@3.0.3", "", {}, "sha512-ko/gIFJRv177XgZsZcBwnqJN5x/Gien8qNOn0D5bQU/zAzVf9Zt3BlcUiLqhV9y4ARk0GbT3tnUiPNgnTXzc/Q=="],
 
+    "@typescript/typescript-aix-ppc64": ["@typescript/typescript-aix-ppc64@7.1.2", "", { "os": "aix", "cpu": "ppc64" }, "sha512-YsNgZa+GznqU44qLeZgixR7cwSCJO9WHuI0bf7CtPV8Z1knfzy5kIU/I+P5b4BLtNNLyz6OAbDHLzCFN+jJLpg=="],
+
+    "@typescript/typescript-android-arm64": ["@typescript/typescript-android-arm64@7.1.2", "", { "os": "android", "cpu": "arm64" }, "sha512-n2PyVOnlJtU4vqVxi2U3DknIcKjuGwGgXBiOjo3UOmF2isK3a14iZGTeNBjUZSGcmaU2t8OBuEXOtq3oPv5Iqw=="],
+
+    "@typescript/typescript-darwin-arm64": ["@typescript/typescript-darwin-arm64@7.1.2", "", { "os": "darwin", "cpu": "arm64" }, "sha512-ROVgh8dtipoZEPF/9iT0KXjmSYYqEvJkE0lZ04hCOXuJM7aaZk/cqorkjTTxTg5flNNmgTkinIMKLso7xsqQAA=="],
+
+    "@typescript/typescript-darwin-x64": ["@typescript/typescript-darwin-x64@7.1.2", "", { "os": "darwin", "cpu": "x64" }, "sha512-M6lYqP/RRk/R7qhC1/1w529Ta9j+xPmPC07VVqJffPRDcSeV6gapFu3z6kpjv8pt5D3ukjjonG7OZ+6laa4A9Q=="],
+
+    "@typescript/typescript-freebsd-arm64": ["@typescript/typescript-freebsd-arm64@7.1.2", "", { "os": "freebsd", "cpu": "arm64" }, "sha512-HwXqnoIqGZw5Tqkg6rErOfs2LSsvQDJ1+QwoPVVVlS5UI9mUIc0/h+yAO6guvSn4gg9RqfcvxP2kcIIV4CxGGw=="],
+
+    "@typescript/typescript-freebsd-x64": ["@typescript/typescript-freebsd-x64@7.1.2", "", { "os": "freebsd", "cpu": "x64" }, "sha512-rrb0b6dPAgqvLCu6/dz7+urwmnikpWlbo7f75GjZTL1yZzM0KTiDH3o+2uKorWW0U2+EoUHnzDxMKKWOFXB/0A=="],
+
+    "@typescript/typescript-linux-arm": ["@typescript/typescript-linux-arm@7.1.2", "", { "os": "linux", "cpu": "arm" }, "sha512-FyanH4+/SarhqHEKDgTEObfKxoIWAlyMCwU37gAoZY9S3Fz6IOttqXQzL4QWac2hGZglbLw8RWyNiDcU9gGO0Q=="],
+
+    "@typescript/typescript-linux-arm64": ["@typescript/typescript-linux-arm64@7.1.2", "", { "os": "linux", "cpu": "arm64" }, "sha512-zq0kYEeJC23DfgGqh8muxOJEAhNxbWpsHpjz1iSex7sO7mX5tGZsLPmIGQO7IkJPQYNLxSQRX4FHpvH094uT1w=="],
+
+    "@typescript/typescript-linux-loong64": ["@typescript/typescript-linux-loong64@7.1.2", "", { "os": "linux", "cpu": "none" }, "sha512-0KSGwfqibTsLMvWZ7Y7jqZNeGYLpi8ckcbW9Ucm9/nuyIrbo305TcQcpDw0Cr+Mq5+LNnCLyYBjAsqtOb9q13w=="],
+
+    "@typescript/typescript-linux-mips64el": ["@typescript/typescript-linux-mips64el@7.1.2", "", { "os": "linux", "cpu": "none" }, "sha512-XOOBsphHfdsTli6N7YE7NjkEVimdEABnlM1uebgI7nkmPJfJNjWcx9+y90UnKL/vY6w84XriVtClZySTb4VUTQ=="],
+
+    "@typescript/typescript-linux-ppc64": ["@typescript/typescript-linux-ppc64@7.1.2", "", { "os": "linux", "cpu": "ppc64" }, "sha512-39qp4v0NxL4XMmTpFks6IMSgsDmJnXKXCF7X/QQav3saRdETDIqd2CVN+z3zr/h9xywlwSt3/d+Wf7lmcn3Yow=="],
+
+    "@typescript/typescript-linux-riscv64": ["@typescript/typescript-linux-riscv64@7.1.2", "", { "os": "linux", "cpu": "none" }, "sha512-DLoZiLLG20x0PijSJ6dNzxrrzyTNRSzxg5tJQitP1kUp7noNuaZgVR2LGBnv0/wZQzvTNJZZ1JY5Accsu5GLXQ=="],
+
+    "@typescript/typescript-linux-s390x": ["@typescript/typescript-linux-s390x@7.1.2", "", { "os": "linux", "cpu": "s390x" }, "sha512-QM2qw0r6ipAknjGP+MAudLz8A6AWOy+Omy0MI7sFGRfP4XqcHOStZLS4IQa24wyfB6IilEo0jBnEcBpmIcRwyQ=="],
+
+    "@typescript/typescript-linux-x64": ["@typescript/typescript-linux-x64@7.1.2", "", { "os": "linux", "cpu": "x64" }, "sha512-LSv/JtN5OWFCbptROBUlqgGaYF1f7oF8jDCvrZiGIUQJZZEfCWI6QPVzV3L/o8at0PavPSzrjVhfUPdpJvg0cg=="],
+
+    "@typescript/typescript-netbsd-arm64": ["@typescript/typescript-netbsd-arm64@7.1.2", "", { "os": "none", "cpu": "arm64" }, "sha512-SIdelBM3Ez7gnKRKX7E+G3amRZxOfFOXNBG1+ctQ2o1WwXu1xv9vFUJZMNtEphmAA+X/kn1qMICra3Ere6xnBw=="],
+
+    "@typescript/typescript-netbsd-x64": ["@typescript/typescript-netbsd-x64@7.1.2", "", { "os": "none", "cpu": "x64" }, "sha512-2ARc0RcV2C4ZMk5IGY2F7CwxQG109haDqKhW/ipjcqwcpirBA6Hsco80Fd1BEmEsEZZxRCNRsOTYDmry4hmvjg=="],
+
+    "@typescript/typescript-openbsd-arm64": ["@typescript/typescript-openbsd-arm64@7.1.2", "", { "os": "openbsd", "cpu": "arm64" }, "sha512-7jGJg4ONS55EDZ1XM9NjAh8KMzs12d8Z5D9fNmXZCENUV9w9DsbTi6+tuJkZz+duv/2qwG4DN/uAjl/Hjld/mw=="],
+
+    "@typescript/typescript-openbsd-x64": ["@typescript/typescript-openbsd-x64@7.1.2", "", { "os": "openbsd", "cpu": "x64" }, "sha512-9eVxgWWbFYKitj1QdWooGuGtkRi9/G0voRkavzDSofnCeKk66fGTRnpl77JoeQvrQURQu2NdbE6W+1giO6Mpnw=="],
+
+    "@typescript/typescript-sunos-x64": ["@typescript/typescript-sunos-x64@7.1.2", "", { "os": "sunos", "cpu": "x64" }, "sha512-o38jupUDH8Q+JE1i8CKZU4Qo54LTmpwXec0zajQ9L/hxSR/C/9NRYWa1oTM5KOBIAiPKThx5zCWNs0UNEfIeLg=="],
+
+    "@typescript/typescript-win32-arm64": ["@typescript/typescript-win32-arm64@7.1.2", "", { "os": "win32", "cpu": "arm64" }, "sha512-rX04yghyJ/j+MHeTZ4tF+UEGxJd5ou3vN8/MhEP1HyiGwxDx+di6AWv7jfQppBW5L31d9eIraIgkI64SDwYiFA=="],
+
+    "@typescript/typescript-win32-x64": ["@typescript/typescript-win32-x64@7.1.2", "", { "os": "win32", "cpu": "x64" }, "sha512-SNVdGaIOq1Ju3DwgbFp6ZgO3mLjR2Glav8VZkTVcfl3yrVVnU5XXKHLHzSNuuQzh/eB72A/+ekqeJ3vr8ofvgQ=="],
+
     "@vitest/mocker": ["@vitest/mocker@5.1.2", "", { "dependencies": { "@jridgewell/trace-mapping": "0.3.31", "@vitest/spy": "5.1.2", "estree-walker": "^3.0.3", "magic-string": "^1.4.5" }, "peerDependencies": { "msw": "^2.4.9 || ^3.0.0", "vite": "^6.0.0 || ^7.0.0 || ^8.0.0" }, "optionalPeers": ["msw", "vite"] }, "sha512-UGc97wUIy0Ji2+9GxzHEJiOhiwkaukgE7VYcUNnjpX3sWnwQ8XogmNXX4WyOukxYgKb8Nh2XFa7KId0ZjpmVhQ=="],
 
     "@vitest/spy": ["@vitest/spy@5.1.2", "", {}, "sha512-PQl0/3+p9GaY71+MHywN6oyHfLhVDD5kcbm7oNRldA2F0ExMU3S8RQdnpteJ9gFAdK5P6KCgE6LqCpUgy57KzA=="],
@@ -1394,7 +1436,7 @@
 
     "turbo": ["turbo@2.11.14", "", { "optionalDependencies": { "@turbo/darwin-64": "2.11.14", "@turbo/darwin-arm64": "2.11.14", "@turbo/linux-64": "2.11.14", "@turbo/linux-arm64": "2.11.14", "@turbo/windows-64": "2.11.14", "@turbo/windows-arm64": "2.11.14" }, "bin": { "turbo": "bin/turbo" } }, "sha512-Gbr1JioMrSQDTDOsDiyTslb5SHtmsoG51U9N10umeX/in6wvQL0Ph978WyMR1e4nc6L9j/xPFLdq/wMJRuEHbw=="],
 
-    "typescript": ["typescript@6.0.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw=="],
+    "typescript": ["typescript@7.1.2", "", { "optionalDependencies": { "@typescript/typescript-aix-ppc64": "7.1.2", "@typescript/typescript-android-arm64": "7.1.2", "@typescript/typescript-darwin-arm64": "7.1.2", "@typescript/typescript-darwin-x64": "7.1.2", "@typescript/typescript-freebsd-arm64": "7.1.2", "@typescript/typescript-freebsd-x64": "7.1.2", "@typescript/typescript-linux-arm": "7.1.2", "@typescript/typescript-linux-arm64": "7.1.2", "@typescript/typescript-linux-loong64": "7.1.2", "@typescript/typescript-linux-mips64el": "7.1.2", "@typescript/typescript-linux-ppc64": "7.1.2", "@typescript/typescript-linux-riscv64": "7.1.2", "@typescript/typescript-linux-s390x": "7.1.2", "@typescript/typescript-linux-x64": "7.1.2", "@typescript/typescript-netbsd-arm64": "7.1.2", "@typescript/typescript-netbsd-x64": "7.1.2", "@typescript/typescript-openbsd-arm64": "7.1.2", "@typescript/typescript-openbsd-x64": "7.1.2", "@typescript/typescript-sunos-x64": "7.1.2", "@typescript/typescript-win32-arm64": "7.1.2", "@typescript/typescript-win32-x64": "7.1.2" }, "bin": { "tsc": "bin/tsc" } }, "sha512-cdQgy9zeZD9/O33DgeCRmRCC2Krndfwy28I/iE3smiIe94nXIxVHOHTWDa/uVFOXVjsUlc6IWAgtn7cGAVIEog=="],
 
     "ufo": ["ufo@1.6.4", "", {}, "sha512-JFNbkD1Svwe0KvGi8GOeLcP4kAWQ609twvCdcHxq1oSL8svv39ZuSvajcD8B+5D0eL4+s1Is2D/O6KN3qcTeRA=="],
 
