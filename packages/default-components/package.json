@@ -42,7 +42,7 @@
     "@tiptap/extension-placeholder": "3.35.2",
     "@tiptap/starter-kit": "3.35.2",
     "@types/node": "^26.6.12",
-    "jsdom": "^31.2.0",
+    "jsdom": "^31.3.0",
     "linkedom": "^0.18.15",
     "svelte": "^5.60.2",
     "svelte-check": "^4.7.9",
