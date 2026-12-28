@@ -35,7 +35,7 @@
     "mathlive": "^0.111.4"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.11",
+    "@biomejs/biome": "^2.6.12",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@tiptap/core": "3.35.2",
     "@tiptap/extension-mathematics": "3.35.2",

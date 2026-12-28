@@ -35,7 +35,7 @@
     "node-html-parser": "^9.0.22"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.11",
+    "@biomejs/biome": "^2.6.12",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@types/node": "^26.6.12",
     "jsdom": "^31.2.0",
